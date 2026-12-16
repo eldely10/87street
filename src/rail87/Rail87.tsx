@@ -35,6 +35,17 @@ const WORDS: Record<Lang, typeof EN> = {
   },
 };
 
+/** Bumps when the page has loaded the catalogue from the database. */
+function useCatalogVersion() {
+  const [version, setVersion] = React.useState(0);
+  React.useEffect(() => {
+    const update = () => setVersion((v) => v + 1);
+    window.addEventListener("87:catalog", update);
+    return () => window.removeEventListener("87:catalog", update);
+  }, []);
+  return version;
+}
+
 function useLang(store: Store87) {
   const [lang, setLang] = React.useState(store.lang);
   React.useEffect(() => {
@@ -80,7 +91,7 @@ function Detail({ store, lang, piece, context }: { store: Store87; lang: Lang; p
 
   const add = () => {
     if (!size) { setError(store.t("pickSize")); return; }
-    store.addToCart(product.id, size, colour, 1, addRef.current);
+    if (store.addToCart(product.id, size, colour, 1, addRef.current) === false) return;
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1400);
   };
@@ -117,11 +128,14 @@ function Detail({ store, lang, piece, context }: { store: Store87; lang: Lang; p
       <div className="flex flex-col gap-3">
         {!oneSize && (
           <div role="radiogroup" aria-label={store.t("size")} className="flex flex-wrap gap-2">
-            {product.sizes.map((s) => (
-              <button key={s} type="button" role="radio" aria-checked={size === s} onClick={() => { setSize(s); setError(""); }} className={`tabular h-10 min-w-12 border px-3 text-[13px] transition-colors ${size === s ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground"}`}>
-                {s}
-              </button>
-            ))}
+            {product.sizes.map((s) => {
+              const soldOut = (store.left?.(product.id, s, colour) ?? Infinity) <= 0;
+              return (
+                <button key={s} type="button" role="radio" aria-checked={size === s} disabled={soldOut} title={soldOut ? store.t("soldOut") : undefined} onClick={() => { setSize(s); setError(""); }} className={`tabular h-10 min-w-12 border px-3 text-[13px] transition-colors disabled:cursor-not-allowed disabled:line-through disabled:opacity-35 ${size === s ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground"}`}>
+                  {s}
+                </button>
+              );
+            })}
           </div>
         )}
         <p aria-live="polite" className="min-h-4 text-[13px] text-[#9e2a1c]">{error}</p>
@@ -141,7 +155,8 @@ export function Rail87({ store }: { store: Store87 }) {
   const w = WORDS[lang];
   const maxHeight = useRailHeight();
   const [coarse] = React.useState(() => window.matchMedia("(hover: none)").matches);
-  const pieces = React.useMemo(() => railPieces(store), [store]);
+  const version = useCatalogVersion();
+  const pieces = React.useMemo(() => railPieces(store), [store, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const byId = React.useMemo(() => new Map(pieces.map((p) => [p.id, p])), [pieces]);
   const garments = React.useMemo<RailGarment[]>(() => pieces.map(({ id, product, rail }) => ({
     id,
@@ -149,9 +164,9 @@ export function Rail87({ store }: { store: Store87 }) {
     description: product.d[lang],
     color: rail.hex,
     tag: store.money(product.price),
-    image: railPhoto(rail.key, "front"),
-    backImage: rail.back ? railPhoto(rail.key, "back") : undefined,
-    sideImage: railPhoto(rail.key, "side"),
+    image: railPhoto(rail, "front"),
+    backImage: rail.back ? railPhoto(rail, "back") : undefined,
+    sideImage: railPhoto(rail, "side"),
   })), [pieces, store, lang]);
   const total = String(pieces.length).padStart(2, "0");
   const heading = `${store.t("ragA")} ${store.t("ragB")}`;

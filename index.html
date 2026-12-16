@@ -401,6 +401,7 @@ footer .fine{grid-column:1/-1;display:flex;justify-content:space-between;flex-wr
 .sz{min-width:52px;height:46px;border-radius:12px;border:1px solid var(--line2);background:none;font-weight:600;transition:all .3s var(--e1)}
 .sz:hover{border-color:var(--ink)}
 .sz[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sz.out{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 .cl{width:44px;height:44px;border-radius:50%;border:2px solid transparent;padding:4px;background:none;transition:border-color .3s}
 .cl span{display:block;width:100%;height:100%;border-radius:50%;border:1px solid var(--line2)}
 .cl[aria-pressed=true]{border-color:var(--ink)}
@@ -743,8 +744,8 @@ const FRAGRANCES = [
 
 /* ---------- words, English and Spanish ---------- */
 const T = {
- en:{nShop:'Shop',nNew:'New',promoA:'Free US shipping over $150',promoB:'New Almost Someday pieces just landed',shopNow:'Shop now',nFrag:'Fragrance',nAbout:'About',kick:'Bayside, Miami',h1a:'Built different.',h1b:'Wear different.',heroSub:"Streetwear picked by hand in Bayside, Miami. Small runs. When it's gone, it's gone.",shopDrop:'Shop the drop',dropsH:'This week at 87',tNew:'New arrivals',tBest:'Best sellers',tLim:'Limited',sample:'Prices shown are placeholders for now.',shopH:'Shop all',search:'Search',searchPh:'Search jeans, sweatpants, caps',cat:'Category',size:'Size',sort:'Sort',color:'Color',upTo:'Up to',drag:'Drag any piece to turn it in 3D.',aboutH:'From Bayside, for the street.',aboutP1:'87 Street is a Miami label made a few blocks from the water. Heavy cotton, clean cuts, black and white. Nothing loud except the fit.',aboutP2:"We drop in small runs and we don't restock limited pieces. If you see it and want it, take it.",f1:'gsm cotton fleece',f2:'numbered limited pieces',f3:'free US shipping from',aboutNote:"Sample brand story and figures. Tell me yours and I'll swap them in.",teaseH:'Now in fragrance.',teaseP:'Colognes for him, perfumes for her. Same black and white attitude, in a bottle.',teaseB:'Smell the drop',fKick:'87 Street Fragrance',fH:'The last thing they remember.',fP:'Colognes and perfumes for him and for her. Press and hold a bottle to spray it and read its notes.',fAll:'All',fMen:'Men',fWomen:'Women',fzHint:'Arrástralo para girarlo. Arrastra arriba o abajo para ver la tapa y la base.',vTop:'Arriba',fzHint1:'Arrástralo para girarlo.',vBottom:'Abajo',fzHint:'Drag to turn it. Drag up or down to see the top and bottom.',vTop:'Top',fzHint1:'Drag to turn it.',vBottom:'Bottom',fSample:'Sample fragrances and prices. Send me yours and they go right here.',fooP:'Luxury streetwear and fragrance. Bayside, Miami.',help:'Help',ship:'Shipping and returns',demo:'Demo store: no payments are taken yet.',vFront:'Front',vSide:'Side',vBack:'Back',dragHint:'Drag to turn. Scroll or pinch to zoom.',add:'Add to cart',added:'Added',buyNow:'Buy now',shipNote:'Free US shipping over $150. Easy 30 day returns.',cartH:'Your cart',subtotal:'Subtotal',checkout:'Checkout',empty:'Your cart is empty.',keep:'Keep shopping',remove:'Remove',freeLeft:'You are {x} away from free shipping.',freeYes:'You get free shipping.',pickSize:'Pick a size first.',allCat:'All categories',allSize:'All sizes',sFeat:'Featured',sLow:'Price: low to high',sHigh:'Price: high to low',sNew:'Newest',items:'{n} pieces',none:'Nothing matches. Try fewer filters.',reset:'Clear filters',all:'All',ragAvail:'See availability',ragTops:'Tops',ragBots:'Bottoms',ragNote:'RAG prices converted from naira and shown as placeholders.',ragA:'See it',ragB:'yourself.',close:'Close',sky:'Sky',forest:'Forest',red:'Red',crimson:'Crimson',tee:'Tees',hoodie:'Hoodies',pants:'Pants',shorts:'Shorts',cap:'Caps',jacket:'Jackets',black:'Black',white:'White',grey:'Grey',bone:'Bone',tan:'Tan',olive:'Olive',denim:'Light blue',khaki:'Khaki',brown:'Brown',cream:'Cream',houndstooth:'Houndstooth',quick:'Quick add',tNewB:'New',tLimB:'Limited',tBestB:'Best seller',coH:'Checkout',contact:'Contact',email:'Email',fname:'Full name',addr:'Address',city:'City',zip:'ZIP code',phone:'Phone',shipH:'Shipping',std:'Standard, 3 to 5 days',exp:'Express, 1 to 2 days',free:'Free',summary:'Order summary',shipping:'Shipping',total:'Total',place:'Place order',pay:'Continue to payment',okH:'Order confirmed.',okP:'Thanks {name}. Your order {num} is in. We will contact you at {email}.',okDemo:'Demo store: no payment was taken.',back:'Back to the store',req:'Fill in every field to continue.',spray:'Press and hold to spray',sprayed:'Notes revealed',top:'Top',heart:'Heart',base:'Base',wishEmpty:'Tap the heart on any piece to save it.',wishH:'Saved',qty:'Qty'},
- es:{nShop:'Tienda',nNew:'Nuevo',promoA:'Envío gratis en EE. UU. desde $150',promoB:'Llegaron piezas nuevas de Almost Someday',shopNow:'Comprar',nFrag:'Fragancias',nAbout:'Nosotros',kick:'Bayside, Miami',h1a:'Hecho diferente.',h1b:'Vístete diferente.',heroSub:'Streetwear escogido a mano en Bayside, Miami. Tiradas cortas. Cuando se acaba, se acaba.',shopDrop:'Ver la colección',dropsH:'Esta semana en 87',tNew:'Novedades',tBest:'Más vendidos',tLim:'Edición limitada',sample:'Los precios mostrados son provisionales por ahora.',shopH:'Toda la tienda',search:'Buscar',searchPh:'Busca jeans, pants, gorras',cat:'Categoría',size:'Talla',sort:'Ordenar',color:'Color',upTo:'Hasta',drag:'Arrastra cualquier prenda para girarla en 3D.',aboutH:'De Bayside, para la calle.',aboutP1:'87 Street es una marca de Miami hecha a pocas cuadras del agua. Algodón grueso, cortes limpios, negro y blanco. Nada ruidoso excepto el fit.',aboutP2:'Lanzamos en tiradas cortas y no reponemos las piezas limitadas. Si la ves y la quieres, llévatela.',f1:'g de felpa de algodón',f2:'piezas limitadas numeradas',f3:'envío gratis en EE. UU. desde',aboutNote:'Historia y cifras de muestra. Cuéntame las tuyas y las cambio.',teaseH:'Ahora en fragancias.',teaseP:'Colonias para él, perfumes para ella. La misma actitud en blanco y negro, en una botella.',teaseB:'Descubre las fragancias',fKick:'Fragancias 87 Street',fH:'Lo último que recuerdan.',fP:'Colonias y perfumes para él y para ella. Mantén presionada una botella para rociarla y ver sus notas.',fAll:'Todas',fMen:'Hombre',fWomen:'Mujer',fSample:'Fragancias y precios de muestra. Envíame las tuyas y van aquí mismo.',fooP:'Streetwear de lujo y fragancias. Bayside, Miami.',help:'Ayuda',ship:'Envíos y devoluciones',demo:'Tienda de demostración: aún no se cobran pagos.',vFront:'Frente',vSide:'Lado',vBack:'Espalda',dragHint:'Arrastra para girar. Desliza o pellizca para acercar.',add:'Agregar al carrito',added:'Agregado',buyNow:'Comprar ahora',shipNote:'Envío gratis en EE. UU. desde $150. Devoluciones fáciles en 30 días.',cartH:'Tu carrito',subtotal:'Subtotal',checkout:'Pagar',empty:'Tu carrito está vacío.',keep:'Seguir comprando',remove:'Quitar',freeLeft:'Te faltan {x} para el envío gratis.',freeYes:'Tienes envío gratis.',pickSize:'Primero elige una talla.',allCat:'Todas las categorías',allSize:'Todas las tallas',sFeat:'Destacados',sLow:'Precio: menor a mayor',sHigh:'Precio: mayor a menor',sNew:'Lo más nuevo',items:'{n} piezas',none:'No hay resultados. Prueba con menos filtros.',reset:'Borrar filtros',all:'Todos',ragAvail:'Ver disponibilidad',ragTops:'Arriba',ragBots:'Abajo',ragNote:'Precios de RAG convertidos de nairas y mostrados como provisionales.',ragA:'Míralo',ragB:'tú mismo.',close:'Cerrar',sky:'Celeste',forest:'Bosque',red:'Rojo',crimson:'Carmesí',tee:'Camisetas',hoodie:'Hoodies',pants:'Pantalones',shorts:'Shorts',cap:'Gorras',jacket:'Chaquetas',black:'Negro',white:'Blanco',grey:'Gris',bone:'Hueso',tan:'Canela',olive:'Oliva',denim:'Azul claro',khaki:'Caqui',brown:'Marrón',cream:'Crema',houndstooth:'Pata de gallo',quick:'Agregar rápido',tNewB:'Nuevo',tLimB:'Limitado',tBestB:'Más vendido',coH:'Pago',contact:'Contacto',email:'Correo',fname:'Nombre completo',addr:'Dirección',city:'Ciudad',zip:'Código postal',phone:'Teléfono',shipH:'Envío',std:'Estándar, 3 a 5 días',exp:'Exprés, 1 a 2 días',free:'Gratis',summary:'Resumen del pedido',shipping:'Envío',total:'Total',place:'Realizar pedido',pay:'Continuar al pago',okH:'Pedido confirmado.',okP:'Gracias {name}. Tu pedido {num} está hecho. Te contactaremos en {email}.',okDemo:'Tienda de demostración: no se cobró ningún pago.',back:'Volver a la tienda',req:'Completa todos los campos para continuar.',spray:'Mantén presionado para rociar',sprayed:'Notas reveladas',top:'Salida',heart:'Corazón',base:'Fondo',wishEmpty:'Toca el corazón de cualquier prenda para guardarla.',wishH:'Guardados',qty:'Cant.'}
+ en:{soldOut:'Sold out',fewLeft:'Only {n} left',nShop:'Shop',nNew:'New',promoA:'Free US shipping over $150',promoB:'New Almost Someday pieces just landed',shopNow:'Shop now',nFrag:'Fragrance',nAbout:'About',kick:'Bayside, Miami',h1a:'Built different.',h1b:'Wear different.',heroSub:"Streetwear picked by hand in Bayside, Miami. Small runs. When it's gone, it's gone.",shopDrop:'Shop the drop',dropsH:'This week at 87',tNew:'New arrivals',tBest:'Best sellers',tLim:'Limited',sample:'Prices shown are placeholders for now.',shopH:'Shop all',search:'Search',searchPh:'Search jeans, sweatpants, caps',cat:'Category',size:'Size',sort:'Sort',color:'Color',upTo:'Up to',drag:'Drag any piece to turn it in 3D.',aboutH:'From Bayside, for the street.',aboutP1:'87 Street is a Miami label made a few blocks from the water. Heavy cotton, clean cuts, black and white. Nothing loud except the fit.',aboutP2:"We drop in small runs and we don't restock limited pieces. If you see it and want it, take it.",f1:'gsm cotton fleece',f2:'numbered limited pieces',f3:'free US shipping from',aboutNote:"Sample brand story and figures. Tell me yours and I'll swap them in.",teaseH:'Now in fragrance.',teaseP:'Colognes for him, perfumes for her. Same black and white attitude, in a bottle.',teaseB:'Smell the drop',fKick:'87 Street Fragrance',fH:'The last thing they remember.',fP:'Colognes and perfumes for him and for her. Press and hold a bottle to spray it and read its notes.',fAll:'All',fMen:'Men',fWomen:'Women',fzHint:'Arrástralo para girarlo. Arrastra arriba o abajo para ver la tapa y la base.',vTop:'Arriba',fzHint1:'Arrástralo para girarlo.',vBottom:'Abajo',fzHint:'Drag to turn it. Drag up or down to see the top and bottom.',vTop:'Top',fzHint1:'Drag to turn it.',vBottom:'Bottom',fSample:'Sample fragrances and prices. Send me yours and they go right here.',fooP:'Luxury streetwear and fragrance. Bayside, Miami.',help:'Help',ship:'Shipping and returns',demo:'Demo store: no payments are taken yet.',vFront:'Front',vSide:'Side',vBack:'Back',dragHint:'Drag to turn. Scroll or pinch to zoom.',add:'Add to cart',added:'Added',buyNow:'Buy now',shipNote:'Free US shipping over $150. Easy 30 day returns.',cartH:'Your cart',subtotal:'Subtotal',checkout:'Checkout',empty:'Your cart is empty.',keep:'Keep shopping',remove:'Remove',freeLeft:'You are {x} away from free shipping.',freeYes:'You get free shipping.',pickSize:'Pick a size first.',allCat:'All categories',allSize:'All sizes',sFeat:'Featured',sLow:'Price: low to high',sHigh:'Price: high to low',sNew:'Newest',items:'{n} pieces',none:'Nothing matches. Try fewer filters.',reset:'Clear filters',all:'All',ragAvail:'See availability',ragTops:'Tops',ragBots:'Bottoms',ragNote:'RAG prices converted from naira and shown as placeholders.',ragA:'See it',ragB:'yourself.',close:'Close',sky:'Sky',forest:'Forest',red:'Red',crimson:'Crimson',tee:'Tees',hoodie:'Hoodies',pants:'Pants',shorts:'Shorts',cap:'Caps',jacket:'Jackets',black:'Black',white:'White',grey:'Grey',bone:'Bone',tan:'Tan',olive:'Olive',denim:'Light blue',khaki:'Khaki',brown:'Brown',cream:'Cream',houndstooth:'Houndstooth',quick:'Quick add',tNewB:'New',tLimB:'Limited',tBestB:'Best seller',coH:'Checkout',contact:'Contact',email:'Email',fname:'Full name',addr:'Address',city:'City',zip:'ZIP code',phone:'Phone',shipH:'Shipping',std:'Standard, 3 to 5 days',exp:'Express, 1 to 2 days',free:'Free',summary:'Order summary',shipping:'Shipping',total:'Total',place:'Place order',pay:'Continue to payment',okH:'Order confirmed.',okP:'Thanks {name}. Your order {num} is in. We will contact you at {email}.',okDemo:'Demo store: no payment was taken.',back:'Back to the store',req:'Fill in every field to continue.',spray:'Press and hold to spray',sprayed:'Notes revealed',top:'Top',heart:'Heart',base:'Base',wishEmpty:'Tap the heart on any piece to save it.',wishH:'Saved',qty:'Qty'},
+ es:{soldOut:'Agotado',fewLeft:'Solo quedan {n}',nShop:'Tienda',nNew:'Nuevo',promoA:'Envío gratis en EE. UU. desde $150',promoB:'Llegaron piezas nuevas de Almost Someday',shopNow:'Comprar',nFrag:'Fragancias',nAbout:'Nosotros',kick:'Bayside, Miami',h1a:'Hecho diferente.',h1b:'Vístete diferente.',heroSub:'Streetwear escogido a mano en Bayside, Miami. Tiradas cortas. Cuando se acaba, se acaba.',shopDrop:'Ver la colección',dropsH:'Esta semana en 87',tNew:'Novedades',tBest:'Más vendidos',tLim:'Edición limitada',sample:'Los precios mostrados son provisionales por ahora.',shopH:'Toda la tienda',search:'Buscar',searchPh:'Busca jeans, pants, gorras',cat:'Categoría',size:'Talla',sort:'Ordenar',color:'Color',upTo:'Hasta',drag:'Arrastra cualquier prenda para girarla en 3D.',aboutH:'De Bayside, para la calle.',aboutP1:'87 Street es una marca de Miami hecha a pocas cuadras del agua. Algodón grueso, cortes limpios, negro y blanco. Nada ruidoso excepto el fit.',aboutP2:'Lanzamos en tiradas cortas y no reponemos las piezas limitadas. Si la ves y la quieres, llévatela.',f1:'g de felpa de algodón',f2:'piezas limitadas numeradas',f3:'envío gratis en EE. UU. desde',aboutNote:'Historia y cifras de muestra. Cuéntame las tuyas y las cambio.',teaseH:'Ahora en fragancias.',teaseP:'Colonias para él, perfumes para ella. La misma actitud en blanco y negro, en una botella.',teaseB:'Descubre las fragancias',fKick:'Fragancias 87 Street',fH:'Lo último que recuerdan.',fP:'Colonias y perfumes para él y para ella. Mantén presionada una botella para rociarla y ver sus notas.',fAll:'Todas',fMen:'Hombre',fWomen:'Mujer',fSample:'Fragancias y precios de muestra. Envíame las tuyas y van aquí mismo.',fooP:'Streetwear de lujo y fragancias. Bayside, Miami.',help:'Ayuda',ship:'Envíos y devoluciones',demo:'Tienda de demostración: aún no se cobran pagos.',vFront:'Frente',vSide:'Lado',vBack:'Espalda',dragHint:'Arrastra para girar. Desliza o pellizca para acercar.',add:'Agregar al carrito',added:'Agregado',buyNow:'Comprar ahora',shipNote:'Envío gratis en EE. UU. desde $150. Devoluciones fáciles en 30 días.',cartH:'Tu carrito',subtotal:'Subtotal',checkout:'Pagar',empty:'Tu carrito está vacío.',keep:'Seguir comprando',remove:'Quitar',freeLeft:'Te faltan {x} para el envío gratis.',freeYes:'Tienes envío gratis.',pickSize:'Primero elige una talla.',allCat:'Todas las categorías',allSize:'Todas las tallas',sFeat:'Destacados',sLow:'Precio: menor a mayor',sHigh:'Precio: mayor a menor',sNew:'Lo más nuevo',items:'{n} piezas',none:'No hay resultados. Prueba con menos filtros.',reset:'Borrar filtros',all:'Todos',ragAvail:'Ver disponibilidad',ragTops:'Arriba',ragBots:'Abajo',ragNote:'Precios de RAG convertidos de nairas y mostrados como provisionales.',ragA:'Míralo',ragB:'tú mismo.',close:'Cerrar',sky:'Celeste',forest:'Bosque',red:'Rojo',crimson:'Carmesí',tee:'Camisetas',hoodie:'Hoodies',pants:'Pantalones',shorts:'Shorts',cap:'Gorras',jacket:'Chaquetas',black:'Negro',white:'Blanco',grey:'Gris',bone:'Hueso',tan:'Canela',olive:'Oliva',denim:'Azul claro',khaki:'Caqui',brown:'Marrón',cream:'Crema',houndstooth:'Pata de gallo',quick:'Agregar rápido',tNewB:'Nuevo',tLimB:'Limitado',tBestB:'Más vendido',coH:'Pago',contact:'Contacto',email:'Correo',fname:'Nombre completo',addr:'Dirección',city:'Ciudad',zip:'Código postal',phone:'Teléfono',shipH:'Envío',std:'Estándar, 3 a 5 días',exp:'Exprés, 1 a 2 días',free:'Gratis',summary:'Resumen del pedido',shipping:'Envío',total:'Total',place:'Realizar pedido',pay:'Continuar al pago',okH:'Pedido confirmado.',okP:'Gracias {name}. Tu pedido {num} está hecho. Te contactaremos en {email}.',okDemo:'Tienda de demostración: no se cobró ningún pago.',back:'Volver a la tienda',req:'Completa todos los campos para continuar.',spray:'Mantén presionado para rociar',sprayed:'Notas reveladas',top:'Salida',heart:'Corazón',base:'Fondo',wishEmpty:'Toca el corazón de cualquier prenda para guardarla.',wishH:'Guardados',qty:'Cant.'}
 };
 
 /* ---------- helpers ---------- */
@@ -819,7 +820,7 @@ function photoModel(src, o={}){
   }
   return h + `</div><div class="gshadow"></div></div>`;
 }
-const look3d = (p, color, o={}) => photoModel(p.photos[color] || Object.values(p.photos)[0], {plate:p.plate, ...o});
+const look3d = (p, color, o={}) => { const src = p.photos[color] || Object.values(p.photos).find(Boolean); return src ? photoModel(src, {plate:p.plate, ...o}) : model(p.type, COLORS[color] || '#888888', o); };
 /* glass bottle: glass slices, liquid inside, metal cap */
 function bottle(f, o={}){
   const L = o.layers || 14, D = o.depth || 40;
@@ -1120,6 +1121,7 @@ function flyDot(from){
 function addToCart(id, size, color, qty, from){
   const key = id + '|' + size + '|' + color;
   const ex = cart.find(i => i.key === key);
+  if ((ex ? ex.qty : 0) + qty > left(id, size, color)){ toast(left(id, size, color) > 0 ? t('fewLeft', {n:left(id, size, color)}) : t('soldOut')); return false; }
   ex ? ex.qty += qty : cart.push({key, id, size, color, qty});
   store.set('cart', cart); renderCart(); flyDot(from);
   if (from && from.classList.contains('btn')){ const sp = from.querySelector('span'); const old = sp.textContent; from.classList.add('done'); sp.textContent = t('added') + ' ✓'; setTimeout(() => { from.classList.remove('done'); sp.textContent = old; }, 1400); }
@@ -1158,7 +1160,7 @@ function fillModal(){
   $('#pmCat').textContent = p.brand + ' · ' + t(p.type) + (p.tags.includes('limited') ? ' · ' + t('tLimB') : '');
   $('#pmT').textContent = p.name; $('#pmP').textContent = money(p.price); $('#pmD').textContent = p.d[lang];
   $('#pmC').innerHTML = p.colors.map(c => `<button class="cl" type="button" data-pc="${c}" aria-pressed="${pick.color===c}" aria-label="${t(c)}" title="${t(c)}" data-hover><span style="background:${COLORS[c]}"></span></button>`).join('');
-  $('#pmS').innerHTML = p.sizes.map(s => `<button class="sz" type="button" data-ps="${esc(s)}" aria-pressed="${pick.size===s}" data-hover>${esc(s)}</button>`).join('');
+  $('#pmS').innerHTML = p.sizes.map(s => { const out = left(p.id, s, pick.color) <= 0; return `<button class="sz${out ? ' out' : ''}" type="button" data-ps="${esc(s)}" aria-pressed="${pick.size===s}"${out ? ` disabled title="${t('soldOut')}"` : ''} data-hover>${esc(s)}</button>`; }).join('');
   $('#qV').textContent = pick.qty;
 }
 function drawModel(){
@@ -1375,14 +1377,79 @@ document.addEventListener('visibilitychange', () => { document.body.classList.to
 RM.addEventListener('change', () => { drawHero(); kickHero(); });
 
 
+/* ---------- the database ----------
+   With a Supabase project connected (VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY at build
+   time), products, prices, stock and the rail come from the dashboard at /admin. Without one, or if
+   it can't be reached within a few seconds, the store runs on the lists above. */
+const DB_URL = '%VITE_SUPABASE_URL%', DB_KEY = '%VITE_SUPABASE_PUBLISHABLE_KEY%';
+const RAIL_ORDER = [];
+function left(id, size, color){
+  const p = find(id); if (!p || !p.stock) return Infinity;
+  if (p.ml) return Object.values(p.stock)[0] ?? Infinity;
+  return p.stock[color + '|' + size] ?? 0;
+}
+function fromDb({catalog, extras}){
+  const M = catalog.media || {}, src = id => (id && M[id]) ? M[id].src : undefined;
+  const pos = p => extras[p.id]?.position ?? 999;
+  for (const c of catalog.categories || []) if (!T.en[c.id]) T.en[c.id] = c.label;
+  const clothes = [], frags = [], railKeys = {};
+  for (const p of [...catalog.products].sort((a, b) => pos(a) - pos(b))){
+    const x = extras[p.id] || {}, stock = {};
+    for (const v of p.variants) stock[v.colorwayId + '|' + v.size] = v.stock;
+    const d = {en: p.description, es: x.es || p.description};
+    if (p.category === 'fragrance'){
+      const f = x.fragrance || {}, c = p.colorways[0], names = f.views || [], views = {};
+      (c?.media.gallery || []).map(src).filter(Boolean).forEach((s, i) => { const n = names[i] || ['front','side','back','top','bottom'].find(k => !(k in views)); if (n && !(n in views)) views[n] = s; });
+      frags.push({id:p.id, brand:x.brand || '', name:p.name, g:f.g === 'women' ? 'women' : 'men', kind:f.kind || 'Eau de Parfum', ml:f.ml || parseInt(p.sizes[0], 10) || 100, price:p.price / 100,
+        tint:f.tint || c?.swatch || '#cccccc', glass:f.glass || 'clear', ...(views.front ? {views, ratio:f.ratio || '640/920'} : {}),
+        notes:f.notes || {top:{en:'',es:''}, heart:{en:'',es:''}, base:{en:'',es:''}}, d, stock});
+      continue;
+    }
+    const photos = {};
+    for (const c of p.colorways){
+      if (!(c.id in COLORS)) COLORS[c.id] = c.swatch;
+      if (!T.en[c.id]) T.en[c.id] = c.name;
+      const s = src(c.media.gallery?.[0]) || src(c.media.front);
+      if (s) photos[c.id] = s;
+      if (c.media.front) railKeys[p.id + '|' + c.id] = {key:c.id, colour:c.id, hex:c.swatch, back:Boolean(c.media.back), front:src(c.media.front), backSrc:src(c.media.back), side:src(c.media.side)};
+    }
+    clothes.push({id:p.id, brand:x.brand || '', name:p.name, type:p.category, price:p.price / 100, colors:p.colorways.map(c => c.id), sizes:p.sizes, tags:x.tags || [], plate:Boolean(x.plate), photos, d, stock});
+  }
+  for (const r of catalog.settings?.rail?.placements || []){
+    const p = clothes.find(q => q.id === r.productId), rail = railKeys[r.productId + '|' + r.colorwayId];
+    if (!p || !rail) continue;
+    (p.rails ||= []).push(rail);
+    RAIL_ORDER.push(p.id + '-' + rail.key);
+  }
+  PRODUCTS.length = 0; PRODUCTS.push(...clothes);
+  RAG.length = 0;
+  FRAGRANCES.length = 0; FRAGRANCES.push(...frags);
+}
+async function loadDb(){
+  if (!/^https:\/\//.test(DB_URL) || !DB_KEY || DB_KEY.startsWith('%')) return false;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 4000);
+  try {
+    const r = await fetch(DB_URL.replace(/\/+$/, '') + '/rest/v1/rpc/storefront_87', {method:'POST', headers:{apikey:DB_KEY, 'content-type':'application/json'}, body:'{}', signal:ctl.signal});
+    if (!r.ok) return false;
+    const data = await r.json();
+    if (!data?.catalog?.products?.length) return false;
+    fromDb(data);
+    return true;
+  } catch (e) { return false; } finally { clearTimeout(timer); }
+}
+
 /* ---------- the rail (src/rail87) reads the store through this ---------- */
-window.__87 = {PRODUCTS, RAG, COLORS, t, money, lang: () => lang, addToCart, openProduct, setModalColor};
+window.__87 = {PRODUCTS, RAG, COLORS, RAIL_ORDER, t, money, lang: () => lang, addToCart, openProduct, setModalColor, left};
 
 /* ---------- start ---------- */
 $('#yr').textContent = new Date().getFullYear();
-applyLang();
-route();
-if (document.fonts) document.fonts.ready.then(placePills);
+loadDb().then(fromDatabase => {
+  if (fromDatabase){ cart = cart.filter(i => find(i.id)); store.set('cart', cart); }
+  applyLang();
+  route();
+  dispatchEvent(new Event('87:catalog'));
+  if (document.fonts) document.fonts.ready.then(placePills);
+});
 }
 </script>
 <script type="module" src="/src/rail87/main.tsx"></script>

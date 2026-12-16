@@ -20,6 +20,7 @@ export function adminView(state: DemoState): AdminCatalog {
       colorways: product.colorways.map((c) => ({ ...c, onRail: onRail.has(`${product.id}:${c.id}`) })),
     })),
     privateSettings: state.privateSettings,
+    extras: {},
   };
 }
 

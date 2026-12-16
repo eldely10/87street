@@ -28,7 +28,7 @@ const EVENT_TEXT: Record<string, string> = {
 
 export default function OrderPage() {
   const { reference = "" } = useParams();
-  useDocumentTitle(`${reference} — Studio`);
+  useDocumentTitle(`${reference} — 87 Street admin`);
   const { data, refresh } = useAdminData();
   const toast = useToast();
   const confirm = useConfirm();
@@ -149,7 +149,7 @@ export default function OrderPage() {
           </Panel>
           <Panel title="Payment">
             <p className="text-[14px]">{order.paymentMethodLabel} · <span className="text-muted-foreground">{STATUS_LABEL[order.paymentStatus]}</span></p>
-            <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">STILLFORM doesn’t take card payments. Mark the order as paid once you have received the money.</p>
+            <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">87 Street doesn’t take card payments. Mark the order as paid once you have received the money.</p>
           </Panel>
         </div>
       </div>

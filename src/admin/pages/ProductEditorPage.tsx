@@ -3,7 +3,7 @@ import { useBlocker, useNavigate, useParams } from "react-router";
 import type { MediaAsset, Product } from "@/catalog/types";
 import { useDocumentTitle } from "@/lib/hooks";
 import { useAdminData } from "../AdminApp";
-import { api, describeError } from "../api";
+import { api, describeError, type FragranceDetails, type ProductExtras, type Tag } from "../api";
 import { RailPhotoEditor } from "../components/RailPhotoEditor";
 import { RailPreview } from "../components/RailPreview";
 import { FileButton, PhotoStrip } from "../components/PhotoPicker";
@@ -55,6 +55,33 @@ interface Draft {
   featured: boolean;
   collectionIds: string[];
   pairsWith: string[];
+  // 87 Street
+  brand: string;
+  tags: Tag[];
+  descriptionEs: string;
+  plate: boolean;
+  fragrance: FragranceDetails;
+  position: number | null;
+}
+
+const TAGS: { id: Tag; label: string; description: string }[] = [
+  { id: "new", label: "New", description: "In “New arrivals” and marked New." },
+  { id: "best", label: "Best seller", description: "In “Best sellers”." },
+  { id: "limited", label: "Limited", description: "In “Limited” and marked Limited." },
+];
+const VIEWS = ["front", "side", "back", "top", "bottom"];
+const blankFragrance = (): FragranceDetails => ({ g: "men", kind: "Eau de Parfum", ml: 100, tint: "#d9dcdc", glass: "clear", views: [], notes: { top: { en: "", es: "" }, heart: { en: "", es: "" }, base: { en: "", es: "" } } });
+const isFragrance = (draft: Draft) => draft.category === "fragrance";
+
+function extrasFrom(extras: ProductExtras | undefined) {
+  return {
+    brand: extras?.brand ?? "",
+    tags: extras?.tags ?? [],
+    descriptionEs: extras?.descriptionEs ?? "",
+    plate: extras?.plate ?? false,
+    fragrance: extras?.fragrance ?? blankFragrance(),
+    position: extras?.position ?? null,
+  };
 }
 
 const STANDARD_SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
@@ -65,12 +92,13 @@ function blankColour(sizes: string[]): ColourDraft {
   return { key: newKey(), id: "", saved: false, name: "", swatch: "#d9d4c9", gallery: [], lifestyle: [], details: [], stock: Object.fromEntries(sizes.map((s) => [s, "0"])), stockBase: {}, onRail: true };
 }
 
-function draftFrom(product: Product | undefined, fallbackCategory: string): Draft {
+function draftFrom(product: Product | undefined, fallbackCategory: string, extras?: ProductExtras): Draft {
   if (!product) {
-    const sizes = ["XS", "S", "M", "L", "XL"];
-    return { isNew: true, id: "", slug: "", slugTouched: false, name: "", category: fallbackCategory, status: "draft", price: "", summary: "", description: "", details: "", composition: "", care: "", fit: "", fabric: "", sizes, colours: [blankColour(sizes)], featured: false, collectionIds: [], pairsWith: [] };
+    const sizes = ["S", "M", "L", "XL"];
+    return { isNew: true, id: "", slug: "", slugTouched: false, name: "", category: fallbackCategory, status: "draft", price: "", summary: "", description: "", details: "", composition: "", care: "", fit: "", fabric: "", sizes, colours: [blankColour(sizes)], featured: false, collectionIds: [], pairsWith: [], ...extrasFrom(undefined) };
   }
   return {
+    ...extrasFrom(extras),
     isNew: false,
     id: product.id,
     slug: product.slug,
@@ -130,7 +158,7 @@ function check(draft: Draft, slugTaken: boolean) {
   if (!draft.name.trim()) publish.push("a name");
   if (!(parseFloat(draft.price.replace(",", ".")) > 0)) publish.push("a price");
   if (draft.sizes.length === 0) publish.push("at least one size");
-  draft.colours.forEach((c) => !c.front && publish.push(`a front photo${draft.colours.length > 1 ? ` for ${c.name || "each colour"}` : ""}`));
+  if (!isFragrance(draft)) draft.colours.forEach((c) => !c.front && !c.gallery.length && publish.push(`a shop photo${draft.colours.length > 1 ? ` for ${c.name || "each colour"}` : ""}`));
   return { errors, publish };
 }
 
@@ -146,7 +174,7 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
   const toast = useToast();
   const confirm = useConfirm();
   const product = id ? data.products.find((p) => p.id === id) : undefined;
-  const [initial] = React.useState(() => draftFrom(product, data.categories[0]?.id ?? ""));
+  const [initial] = React.useState(() => draftFrom(product, data.categories[0]?.id ?? "", product && data.extras[product.id]));
   const [draft, setDraft] = React.useState<Draft>(initial);
   const [media, setMedia] = React.useState<Record<string, MediaAsset>>({});
   const [colourIndex, setColourIndex] = React.useState(0);
@@ -155,7 +183,7 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
   const [saving, setSaving] = React.useState<null | Status>(null);
   const [showErrors, setShowErrors] = React.useState(false);
   const [saved, setSaved] = React.useState(initial);
-  useDocumentTitle(`${draft.name || "New product"} — Studio`);
+  useDocumentTitle(`${draft.name || "New product"} — 87 Street admin`);
 
   const allMedia = React.useMemo(() => ({ ...data.media, ...media }), [data.media, media]);
   const slugTaken = data.products.some((p) => p.slug === draft.slug && p.id !== draft.id);
@@ -229,6 +257,16 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
         collectionIds: draft.collectionIds,
         pairsWith: draft.pairsWith,
       });
+      const gallery = colours[0]?.media.gallery ?? [];
+      const views = gallery.map((_, i) => draft.fragrance.views[i] ?? VIEWS[i] ?? "front");
+      await api.saveExtras(result.id, {
+        brand: draft.brand.trim(),
+        tags: draft.tags,
+        descriptionEs: draft.descriptionEs,
+        plate: draft.plate,
+        fragrance: isFragrance(draft) ? { ...draft.fragrance, views } : null,
+        position: draft.position ?? Math.max(0, ...Object.values(data.extras).map((e) => e.position + 1)),
+      });
       await refresh();
       toast(status === "active" ? (draft.status === "active" ? "Changes are live." : "Published. It’s in the store now.") : status === "archived" ? "Archived." : "Saved as a draft.");
       if (draft.isNew) {
@@ -248,7 +286,7 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
   const [syncedAt, setSyncedAt] = React.useState(product?.updatedAt);
   if (freshProduct && freshProduct.updatedAt !== syncedAt) {
     setSyncedAt(freshProduct.updatedAt);
-    const next = draftFrom(freshProduct, draft.category);
+    const next = draftFrom(freshProduct, draft.category, data.extras[freshProduct.id]);
     setDraft(next);
     setSaved(next);
   }
@@ -317,7 +355,7 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
         <div className="flex min-w-0 flex-col gap-6">
           <Panel
             title="Photos"
-            description="A front photo is all you need to publish. Back and side photos let the piece turn on the rail; without them it shows its front only. Transparent cut-outs look best, but a photo on a plain wall works too."
+            description={isFragrance(draft) ? "Bottle photos for the 360° view, in this order: front, side, back, top, bottom. Without photos the shop draws a bottle in the tint below." : "The first shop photo is what shoppers see in the shop and the product window. Rail photos (on a hanger) are only needed to hang the piece on the rail."}
           >
             {draft.colours.length > 1 && (
               <div role="tablist" aria-label="Colour" className="mb-5 flex flex-wrap gap-2">
@@ -329,7 +367,13 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
                 ))}
               </div>
             )}
-            <div className="grid grid-cols-3 gap-3 sm:max-w-xl">
+            <div className="mb-8 flex flex-col gap-2">
+              <p className="text-[13px] font-medium">{isFragrance(draft) ? "Bottle photos" : "Shop photos"}</p>
+              <PhotoStrip ids={colour.gallery} media={allMedia} alt={`${draft.name || "Product"}${isFragrance(draft) ? "" : ` in ${colour.name || "this colour"}`}`} empty={isFragrance(draft) ? "Front, side, back, top, bottom. Cut-outs on a transparent background look best." : "A cut-out of the piece on a transparent background, or a photo on a plain background (turn on “Keep the photo’s background” below)."} onChange={(ids) => setColour(current, { gallery: ids })} onUploaded={(a) => setMedia((m) => ({ ...m, [a.id]: a }))} />
+              {!isFragrance(draft) && <Toggle checked={draft.plate} onChange={(on) => set("plate", on)} label="Keep the photo’s background" description="For a photo on a plain background instead of a cut-out." />}
+            </div>
+            {!isFragrance(draft) && <p className="mb-3 text-[13px] font-medium">On the rail <span className="font-normal text-muted-foreground">(optional)</span></p>}
+            {!isFragrance(draft) && <div className="grid grid-cols-3 gap-3 sm:max-w-xl">
               {(["front", "back", "side"] as const).map((role) => (
                 <RailSlot
                   key={role}
@@ -339,8 +383,8 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
                   onRemove={() => setColour(current, { [role]: undefined })}
                 />
               ))}
-            </div>
-            <div className="mt-8 flex flex-col gap-6">
+            </div>}
+            <div className="hidden">
               <div className="flex flex-col gap-2">
                 <p className="text-[13px] font-medium">Worn photos <span className="font-normal text-muted-foreground">(optional)</span></p>
                 <PhotoStrip ids={colour.lifestyle} media={allMedia} alt={`${draft.name || "Product"} in ${colour.name || "this colour"}, worn`} empty="Shown in the product gallery. Someone wearing the piece, portrait format." onChange={(ids) => setColour(current, { lifestyle: ids })} onUploaded={(a) => setMedia((m) => ({ ...m, [a.id]: a }))} />
@@ -356,9 +400,11 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
             </div>
           </Panel>
 
-          <Panel title="Preview on the rail" description="The real rail, with this piece among its neighbours. Hover to turn it, drag it, click to open the close-up.">
-            {previewPieces.length ? <RailPreview pieces={previewPieces} neighbours={neighbours} /> : <Notice>Add a front photo to see the piece on the rail.</Notice>}
-          </Panel>
+          {previewPieces.length > 0 && (
+            <Panel title="Preview on the rail" description="The real rail, with this piece among its neighbours. Hover to turn it, drag it, click to open the close-up.">
+              <RailPreview pieces={previewPieces} neighbours={neighbours} />
+            </Panel>
+          )}
 
           <Panel title="Details">
             <div className="grid gap-5 md:grid-cols-2">
@@ -373,15 +419,28 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
                   {data.categories.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
                 </Select>
               </Field>
-              <Field label="One-line summary" htmlFor="summary" hint="Shown on the rail and in product cards.">
-                <Input id="summary" maxLength={300} value={draft.summary} onChange={(e) => set("summary", e.target.value)} />
+              <Field label="Brand" htmlFor="brand" optional>
+                <Input id="brand" maxLength={80} value={draft.brand} onChange={(e) => set("brand", e.target.value)} placeholder="Almost Someday" />
               </Field>
             </div>
+            {!isFragrance(draft) && (
+              <fieldset className="mt-5 grid gap-4 md:grid-cols-3">
+                <legend className="mb-2 text-[13px] font-medium">Tags</legend>
+                {TAGS.map((tag) => (
+                  <Toggle key={tag.id} checked={draft.tags.includes(tag.id)} onChange={(on) => set("tags", on ? TAGS.map((x) => x.id).filter((x) => x === tag.id || draft.tags.includes(x)) : draft.tags.filter((x) => x !== tag.id))} label={tag.label} description={tag.description} />
+                ))}
+              </fieldset>
+            )}
             <div className="mt-5 grid gap-5">
-              <Field label="Description" htmlFor="description">
-                <Textarea id="description" rows={4} maxLength={4000} value={draft.description} onChange={(e) => set("description", e.target.value)} />
-              </Field>
               <div className="grid gap-5 md:grid-cols-2">
+                <Field label="Description (English)" htmlFor="description">
+                  <Textarea id="description" rows={4} maxLength={4000} value={draft.description} onChange={(e) => set("description", e.target.value)} />
+                </Field>
+                <Field label="Description (Spanish)" htmlFor="description-es" hint="Shown when the shop is in Spanish. Left empty, the English one is used." optional>
+                  <Textarea id="description-es" rows={4} maxLength={4000} value={draft.descriptionEs} onChange={(e) => set("descriptionEs", e.target.value)} />
+                </Field>
+              </div>
+              <div className="hidden">
                 <Field label="Details" htmlFor="details" hint="One per line, e.g. “240 gsm jersey”." optional>
                   <Textarea id="details" rows={3} value={draft.details} onChange={(e) => set("details", e.target.value)} />
                 </Field>
@@ -395,11 +454,10 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
                   <Input id="fit" value={draft.fit} onChange={(e) => set("fit", e.target.value)} placeholder="True to size." />
                 </Field>
               </div>
-              <Field label="The cloth" htmlFor="fabric" hint="A few sentences about the fabric, shown beside the fabric photo." optional>
-                <Textarea id="fabric" rows={3} maxLength={1200} value={draft.fabric} onChange={(e) => set("fabric", e.target.value)} />
-              </Field>
             </div>
           </Panel>
+
+          {isFragrance(draft) && <FragrancePanel value={draft.fragrance} onChange={(fragrance) => set("fragrance", fragrance)} />}
 
           <Panel title="Price, sizes and stock">
             <div className="grid gap-5 md:grid-cols-[200px_1fr]">
@@ -476,22 +534,11 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
               {draft.colours.map((c, i) => (
                 <Toggle key={c.key} checked={c.onRail && Boolean(c.front)} disabled={!c.front} onChange={(on) => setColour(i, { onRail: on })} label={`On the rail${draft.colours.length > 1 ? ` · ${c.name || `colour ${i + 1}`}` : ""}`} description={c.front ? "Adds a hanger at the end of the rail. Reorder it on the Rail page." : "Needs a front photo."} />
               ))}
-              <Toggle checked={draft.featured} onChange={(on) => set("featured", on)} label="Featured on the homepage" description="Shown in the collection grid. Order featured pieces on the Collections page." />
-              {data.collections.length > 0 && (
-                <fieldset className="flex flex-col gap-2">
-                  <legend className="mb-2 text-[14px]">Collections</legend>
-                  {data.collections.map((collection) => (
-                    <label key={collection.id} className="flex items-center gap-2 text-[13px]">
-                      <input type="checkbox" className="accent-[#121110]" checked={draft.collectionIds.includes(collection.id)} onChange={(e) => set("collectionIds", e.target.checked ? [...draft.collectionIds, collection.id] : draft.collectionIds.filter((x) => x !== collection.id))} />
-                      {collection.title}
-                    </label>
-                  ))}
-                </fieldset>
-              )}
+              {isFragrance(draft) && <p className="text-[13px] text-muted-foreground">Fragrances appear in the Fragrance section.</p>}
             </div>
           </Panel>
 
-          <Panel title="Wear it with" description="Up to six pieces, shown on the product page.">
+          <Panel title="Wear it with" description="Up to six pieces, shown on the product page." className="hidden">
             <div className="flex max-h-80 flex-col gap-1 overflow-y-auto">
               {otherProducts.map((p) => {
                 const checked = draft.pairsWith.includes(p.id);
@@ -530,12 +577,55 @@ function ProductEditorPage({ id }: { id: string | undefined }) {
   );
 }
 
+function FragrancePanel({ value, onChange }: { value: FragranceDetails; onChange: (value: FragranceDetails) => void }) {
+  const note = (part: "top" | "heart" | "base", lang: "en" | "es", text: string) => onChange({ ...value, notes: { ...value.notes, [part]: { ...value.notes[part], [lang]: text } } });
+  return (
+    <Panel title="Fragrance">
+      <div className="grid gap-5 md:grid-cols-4">
+        <Field label="For" htmlFor="fr-g">
+          <Select id="fr-g" value={value.g} onChange={(e) => onChange({ ...value, g: e.target.value === "women" ? "women" : "men" })}>
+            <option value="men">Men</option>
+            <option value="women">Women</option>
+          </Select>
+        </Field>
+        <Field label="Type" htmlFor="fr-kind">
+          <Input id="fr-kind" value={value.kind} maxLength={40} onChange={(e) => onChange({ ...value, kind: e.target.value })} placeholder="Eau de Parfum" />
+        </Field>
+        <Field label="Bottle size (ml)" htmlFor="fr-ml" hint="Also set the size below, e.g. “100 ml”.">
+          <Input id="fr-ml" inputMode="numeric" value={String(value.ml)} onChange={(e) => onChange({ ...value, ml: Number(e.target.value.replace(/[^\d]/g, "")) || 0 })} />
+        </Field>
+        <Field label="Bottle" htmlFor="fr-tint" hint="Used when there are no photos.">
+          <div className="flex items-center gap-2">
+            <input id="fr-tint" type="color" value={value.tint} onChange={(e) => onChange({ ...value, tint: e.target.value })} className="size-9 shrink-0 cursor-pointer border border-ink/15 bg-transparent p-0.5" />
+            <Select aria-label="Glass" value={value.glass} onChange={(e) => onChange({ ...value, glass: e.target.value === "dark" ? "dark" : "clear" })}>
+              <option value="clear">Clear glass</option>
+              <option value="dark">Dark glass</option>
+            </Select>
+          </div>
+        </Field>
+      </div>
+      <div className="mt-6 grid gap-4">
+        {(["top", "heart", "base"] as const).map((part) => (
+          <div key={part} className="grid gap-4 md:grid-cols-2">
+            <Field label={`${part[0]!.toUpperCase()}${part.slice(1)} notes (English)`} htmlFor={`fr-${part}-en`}>
+              <Input id={`fr-${part}-en`} value={value.notes[part].en} onChange={(e) => note(part, "en", e.target.value)} />
+            </Field>
+            <Field label={`${part[0]!.toUpperCase()}${part.slice(1)} notes (Spanish)`} htmlFor={`fr-${part}-es`}>
+              <Input id={`fr-${part}-es`} value={value.notes[part].es} onChange={(e) => note(part, "es", e.target.value)} />
+            </Field>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
 function RailSlot({ role, src, onFile, onRemove }: { role: Role; src?: string; onFile: (file: File) => void; onRemove: () => void }) {
   const label = role === "front" ? "Front" : role === "back" ? "Back" : "Side";
   return (
     <div className="flex flex-col gap-1.5">
       <p className="text-[12px]">
-        {label} {role === "front" ? <span className="text-[#8a4433]">required</span> : <span className="text-muted-foreground">optional</span>}
+        {label} {role === "front" ? <span className="text-muted-foreground">to hang it</span> : <span className="text-muted-foreground">optional</span>}
       </p>
       <div className="relative overflow-hidden" style={{ aspectRatio: "200 / 310", backgroundImage: "repeating-conic-gradient(#e4dfd6 0% 25%, #eeeae3 0% 50%)", backgroundSize: "14px 14px" }}>
         {src ? (

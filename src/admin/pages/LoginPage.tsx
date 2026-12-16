@@ -1,5 +1,4 @@
 import * as React from "react";
-import { Link } from "react-router";
 import { Wordmark } from "@/components/Wordmark";
 import { supabase } from "@/lib/supabase";
 import { Button, Field, Input } from "../ui";
@@ -23,14 +22,14 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-svh bg-plaster md:grid-cols-2">
       <div className="tone-ink hidden flex-col justify-between p-12 md:flex">
-        <Wordmark name="STILLFORM" className="text-[13px]" />
-        <p className="type-wide max-w-[16ch] text-[clamp(2rem,3.4vw,3.25rem)] font-extralight leading-[1.05] tracking-[-0.02em]">The studio behind the rail.</p>
-        <Link to="/" className="label text-muted-foreground hover:text-foreground">← Back to the store</Link>
+        <Wordmark name="87 STREET" className="text-[13px]" />
+        <p className="type-wide max-w-[16ch] text-[clamp(2rem,3.4vw,3.25rem)] font-extralight leading-[1.05] tracking-[-0.02em]">Run the store from here.</p>
+        <a href="/" className="label text-muted-foreground hover:text-foreground">← Back to the store</a>
       </div>
       <div className="flex items-center justify-center px-6 py-16">
         <form onSubmit={submit} className="flex w-full max-w-sm flex-col gap-6" noValidate>
           <div className="flex flex-col gap-2">
-            <p className="label text-muted-foreground">Studio</p>
+            <p className="label text-muted-foreground">Admin</p>
             <h1 className="type-wide text-3xl font-extralight">Sign in</h1>
             <p className="text-[14px] text-muted-foreground">For store administrators. There is no public sign-up.</p>
           </div>

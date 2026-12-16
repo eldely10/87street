@@ -8,7 +8,7 @@ import { STATUS_LABEL, STATUS_TONE, formatDate, money } from "../format";
 import { ADMIN_BASE } from "@/admin/paths";
 
 export default function OverviewPage() {
-  useDocumentTitle("Overview — Studio");
+  useDocumentTitle("Overview — 87 Street admin");
   const { data } = useAdminData();
   const [overview, setOverview] = React.useState<Overview | null>(null);
   const [error, setError] = React.useState<string | null>(null);
