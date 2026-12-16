@@ -635,13 +635,42 @@ html{scroll-padding-top:calc(var(--navh,122px) + 8px)}
 footer{background:#fff;margin-top:0}
 footer .big{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#111}
 .fh{padding-top:90px}
-/* one background everywhere: the rail's grey as it shows on screen (the black fragrance teaser stays black) */
-:root{--railbg:#dcdad5}
-body,.nav,.nav.solid,.promo,.lang,.pa,.pb,.drops,.shop,.look,footer,.co,.mq{background:var(--railbg)}
-.links.open{background:var(--railbg)}
-.mq{border-block:1px solid var(--line)}
-.mq span{color:var(--ink3)}
-.mq span b{color:#111}
+/* all black: every section on black with light text; product cards stay white,
+   the cart, product view and checkout keep their light panels */
+:root{--railbg:#111111}
+body,.nav,.nav.solid,.promo,.pa,.pb,.drops,.shop,.look,footer,.mq,#viewFrag,.links.open{background:#111;color:#fff}
+body{--ink:#ffffff;--ink2:#c4c4c4;--ink3:#9a9a9a;--line:#2c2c2c;--line2:#4a4a4a;--panel:#1b1b1b;--panel2:#262626}
+.co,.dr,.pm,.card,.fcard,.fz,.qa,.osum{--ink:#111111;--ink2:#4a4a4a;--ink3:#6b6b6b;--line:#e2e2e2;--line2:#bdbdbd;--panel:#ffffff;--panel2:#f2f2f2;color:#111}
+.co{background:#fff}
+.dr,.pm{background:#fff}
+.fz{background:rgba(255,255,255,.96)}
+.links a{color:#fff}
+.lang{background:#1b1b1b}
+.lang button[aria-pressed=true],.lang button.on{color:#111}
+.ib svg,.px svg{stroke:#fff}
+.pbtn{background:#fff;color:#111}.pbtn:hover{background:#d9d9d9}
+.pa .ptag,.pb .ptag{color:rgba(255,255,255,.75)}
+.pa::before,.pb::before{background:radial-gradient(60% 60% at 50% 45%,rgba(255,255,255,.06),transparent 70%)}
+.mq{border-block:1px solid #2c2c2c}
+.mq span{color:#8a8a8a}
+.mq span b{color:#fff}
+.tabs{background:#1b1b1b;border-color:#4a4a4a}
+.tabs .pill{background:#fff}
+.tabs button[aria-selected=true]{color:#111}
+.chip[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.field input,.field select{background:#1b1b1b;color:#fff;border-color:#4a4a4a}
+.co .field input,.co .field select{background:#fff;color:#111;border-color:#bdbdbd}
+.btn.solid{background:#fff;color:#111;border-color:#fff}.btn.solid::before{background:#111}.btn.solid:hover{color:#fff}
+footer .big{color:#fff}
+footer a{color:#c4c4c4}
+#rail87 .r87{--color-background:#111111;--color-foreground:#f8f6f1;--color-muted-foreground:#a39d92;--color-border:#3a3a3a}
+#rail87 .r87 > .\-z-10{opacity:.12}
+.pm .btn.solid,.dr .btn.solid,.co .btn.solid{background:#111;color:#fff;border-color:#111}
+.pm .btn.solid::before,.dr .btn.solid::before,.co .btn.solid::before{background:#fff}
+.pm .btn.solid:hover,.dr .btn.solid:hover,.co .btn.solid:hover{color:#111}
+.pm .ib svg,.dr .ib svg,.co .ib svg,.fz .ib svg{stroke:#111}
+.pm button,.dr button,.co button{color:#111}
+.nav .ib .n{background:#fff;color:#111}
 }</style>
 <script>
 {
