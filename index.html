@@ -1383,7 +1383,7 @@ RM.addEventListener('change', () => { drawHero(); kickHero(); });
    With a Supabase project connected (VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY at build
    time), products, prices, stock and the rail come from the dashboard at /admin. Without one, or if
    it can't be reached within a few seconds, the store runs on the lists above. */
-const DB_URL = '%VITE_SUPABASE_URL%', DB_KEY = '%VITE_SUPABASE_PUBLISHABLE_KEY%';
+const DB_URL = '%VITE_SUPABASE_URL%', DB_KEY = ['%VITE_SUPABASE_PUBLISHABLE_KEY%', '%VITE_SUPABASE_ANON_KEY%'].find(k => k && !k.startsWith('%')) || '';
 const RAIL_ORDER = [];
 function left(id, size, color){
   const p = find(id); if (!p || !p.stock) return Infinity;
@@ -1428,7 +1428,7 @@ function fromDb({catalog, extras}){
   FRAGRANCES.length = 0; FRAGRANCES.push(...frags);
 }
 async function loadDb(){
-  if (!/^https:\/\//.test(DB_URL) || !DB_KEY || DB_KEY.startsWith('%')) return false;
+  if (!/^https:\/\//.test(DB_URL) || !DB_KEY) return false;
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 4000);
   try {
     const r = await fetch(DB_URL.replace(/\/+$/, '') + '/rest/v1/rpc/storefront_87', {method:'POST', headers:{apikey:DB_KEY, 'content-type':'application/json'}, body:'{}', signal:ctl.signal});
