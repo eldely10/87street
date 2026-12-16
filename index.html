@@ -634,6 +634,13 @@ html{scroll-padding-top:calc(var(--navh,122px) + 8px)}
 footer{background:#fff;margin-top:0}
 footer .big{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#111}
 .fh{padding-top:90px}
+/* one background everywhere: the rail's grey as it shows on screen (the black fragrance teaser stays black) */
+:root{--railbg:#dcdad5}
+body,.nav,.nav.solid,.promo,.lang,.pa,.pb,.drops,.shop,.look,footer,.co,.mq{background:var(--railbg)}
+.links.open{background:var(--railbg)}
+.mq{border-block:1px solid var(--line)}
+.mq span{color:var(--ink3)}
+.mq span b{color:#111}
 }</style>
 <script>
 {
