@@ -1,5 +1,7 @@
 # STILLFORM
 
+> **87 Street storefront (live site).** `index.html` is now the 87 Street store: hero, fragrance, drops, shop, cart and a demo checkout in English and Spanish, with products and words edited in the "EDIT YOUR STORE HERE" block of its script. Its clothing rail is the rail from this project (`src/components/ui/product-rail-gallery.tsx`), mounted by `src/rail87/`. Photos are in `public/media/87/`, and the rail's hanger photos, fitted to its 645 x 1000 canvas, in `public/media/87/rail/`. The STILLFORM React storefront and `/admin` below are still in `src/` but are no longer built into the site.
+
 A luxury fashion store built around an interactive clothing rail: a storefront, a Supabase backend with real checkout (manual payment methods) and a protected dashboard for the store owner.
 
 - **Set up your own store:** [`docs/SETUP.md`](docs/SETUP.md) (`npm run setup` guides you; about 20 minutes, no code changes)
