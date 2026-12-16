@@ -77,7 +77,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <div class="wrap">
     <div class="links" id="links">
       <a href="#shop" data-i18n="nShop" data-hover>Shop</a>
-      <a href="#drops" data-i18n="nNew" data-hover>New</a>
+      <a href="#shop" data-i18n="nNew" data-hover>New</a>
       <a href="#fragrance" data-i18n="nFrag" data-hover>Fragrance</a>
     </div>
     <a class="logo" href="#top" data-hover><b>87</b> STREET</a>
@@ -179,7 +179,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 .rail > *{scroll-snap-align:start}
 }</style>
-<section class="drops" id="drops">
+<!-- "This week at 87" is hidden at the owner's request; links that pointed here go to Shop all -->
+<section class="drops" id="drops" hidden>
   <div class="wrap">
     <div class="dh">
       <h2 data-i18n="dropsH">This week at 87</h2>
@@ -372,7 +373,7 @@ footer .fine{grid-column:1/-1;display:flex;justify-content:space-between;flex-wr
   <div class="wrap">
     <div class="big" aria-hidden="true">87 STREET</div>
     <div><p style="margin:0;color:var(--ink2);max-width:34ch" data-i18n="fooP">Luxury streetwear and fragrance. Bayside, Miami.</p></div>
-    <div><h3 data-i18n="nShop">Shop</h3><a href="#shop" data-i18n="shopH">Shop all</a><a href="#drops" data-i18n="tNew">New arrivals</a><a href="#drops" data-i18n="tLim">Limited</a></div>
+    <div><h3 data-i18n="nShop">Shop</h3><a href="#shop" data-i18n="shopH">Shop all</a><a href="#shop" data-i18n="tNew">New arrivals</a><a href="#shop" data-i18n="tLim">Limited</a></div>
     <div><h3 data-i18n="nFrag">Fragrance</h3><a href="#fragrance" data-i18n="fMen">Men</a><a href="#fragrance" data-i18n="fWomen">Women</a></div>
     <div><h3 data-i18n="help">Help</h3><a href="#top" data-i18n="ship">Shipping and returns</a></div>
     <div class="fine"><span>© <span id="yr"></span> 87 Street</span><span data-i18n="demo">Demo store: no payments are taken yet.</span></div>
@@ -595,7 +596,7 @@ html{scroll-padding-top:calc(var(--navh,122px) + 8px)}
 .mq span b{color:#fff}
 /* product sections on grey, white square cards, black tags */
 .drops,.shop{background:var(--grey);border:0}
-.drops{padding:70px 0 60px}.shop{padding:60px 0 90px}
+.drops[hidden]{display:none}.drops{padding:70px 0 60px}.shop{padding:60px 0 90px}
 .drops .wrap,.shop .wrap{max-width:1400px}
 .tabs{border-radius:0;background:#fff;border-color:var(--line2)}
 .tabs button,.tabs .pill{border-radius:0}
@@ -634,13 +635,42 @@ html{scroll-padding-top:calc(var(--navh,122px) + 8px)}
 footer{background:#fff;margin-top:0}
 footer .big{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#111}
 .fh{padding-top:90px}
-/* one background everywhere: the rail's grey as it shows on screen (the black fragrance teaser stays black) */
-:root{--railbg:#dcdad5}
-body,.nav,.nav.solid,.promo,.lang,.pa,.pb,.drops,.shop,.look,footer,.co,.mq{background:var(--railbg)}
-.links.open{background:var(--railbg)}
-.mq{border-block:1px solid var(--line)}
-.mq span{color:var(--ink3)}
-.mq span b{color:#111}
+/* all black: every section on black with light text; product cards stay white,
+   the cart, product view and checkout keep their light panels */
+:root{--railbg:#111111}
+body,.nav,.nav.solid,.promo,.pa,.pb,.drops,.shop,.look,footer,.mq,#viewFrag,.links.open{background:#111;color:#fff}
+body{--ink:#ffffff;--ink2:#c4c4c4;--ink3:#9a9a9a;--line:#2c2c2c;--line2:#4a4a4a;--panel:#1b1b1b;--panel2:#262626}
+.co,.dr,.pm,.card,.fcard,.fz,.qa,.osum{--ink:#111111;--ink2:#4a4a4a;--ink3:#6b6b6b;--line:#e2e2e2;--line2:#bdbdbd;--panel:#ffffff;--panel2:#f2f2f2;color:#111}
+.co{background:#fff}
+.dr,.pm{background:#fff}
+.fz{background:rgba(255,255,255,.96)}
+.links a{color:#fff}
+.lang{background:#1b1b1b}
+.lang button[aria-pressed=true],.lang button.on{color:#111}
+.ib svg,.px svg{stroke:#fff}
+.pbtn{background:#fff;color:#111}.pbtn:hover{background:#d9d9d9}
+.pa .ptag,.pb .ptag{color:rgba(255,255,255,.75)}
+.pa::before,.pb::before{background:radial-gradient(60% 60% at 50% 45%,rgba(255,255,255,.06),transparent 70%)}
+.mq{border-block:1px solid #2c2c2c}
+.mq span{color:#8a8a8a}
+.mq span b{color:#fff}
+.tabs{background:#1b1b1b;border-color:#4a4a4a}
+.tabs .pill{background:#fff}
+.tabs button[aria-selected=true]{color:#111}
+.chip[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.field input,.field select{background:#1b1b1b;color:#fff;border-color:#4a4a4a}
+.co .field input,.co .field select{background:#fff;color:#111;border-color:#bdbdbd}
+.btn.solid{background:#fff;color:#111;border-color:#fff}.btn.solid::before{background:#111}.btn.solid:hover{color:#fff}
+footer .big{color:#fff}
+footer a{color:#c4c4c4}
+#rail87 .r87{--color-background:#111111;--color-foreground:#f8f6f1;--color-muted-foreground:#a39d92;--color-border:#3a3a3a}
+#rail87 .r87 > .\-z-10{opacity:.12}
+.pm .btn.solid,.dr .btn.solid,.co .btn.solid{background:#111;color:#fff;border-color:#111}
+.pm .btn.solid::before,.dr .btn.solid::before,.co .btn.solid::before{background:#fff}
+.pm .btn.solid:hover,.dr .btn.solid:hover,.co .btn.solid:hover{color:#111}
+.pm .ib svg,.dr .ib svg,.co .ib svg,.fz .ib svg{stroke:#111}
+.pm button,.dr button,.co button{color:#111}
+.nav .ib .n{background:#fff;color:#111}
 }</style>
 <script>
 {
