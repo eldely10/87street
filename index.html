@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* A deep link into the admin (e.g. /admin/products) that the host answered with the store page: open the admin page there instead. */
-if (/^\/admin(\/|$)/.test(location.pathname)) { try { sessionStorage.setItem('87:admin-path', location.pathname + location.search + location.hash); } catch (e) {} location.replace('/admin/'); }</script>
+if (/^\/admin(\/|$)/.test(location.pathname) && location.pathname !== '/admin/') { try { sessionStorage.setItem('87:admin-path', location.pathname + location.search + location.hash); } catch (e) {} location.replace('/admin/'); }</script>
 <style>@layer site, theme, base, components, utilities;</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>87 Street</title>
