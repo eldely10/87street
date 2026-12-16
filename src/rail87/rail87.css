@@ -1,0 +1,98 @@
+/* The clothing rail from the previous site, dropped into the 87 Street page.
+   Only the rail's own files are scanned for classes, and there is no global
+   reset: the page keeps its own look. The page's styles sit in a "site" layer
+   declared first in index.html, so everything here wins inside the rail. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@source "../components/ui/product-rail-gallery.tsx";
+@source "./Rail87.tsx";
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-plaster: #eeeae3;
+  --color-chalk: #f8f6f1;
+  --color-ink: #121110;
+  --color-background: var(--color-plaster);
+  --color-foreground: var(--color-ink);
+  --color-muted-foreground: #6b665d;
+  --color-card: var(--color-chalk);
+  --color-card-foreground: var(--color-ink);
+  --color-border: #d3ccbf;
+  --color-ring: var(--color-ink);
+  --ease-settle: cubic-bezier(0.22, 0.85, 0.3, 1);
+}
+
+/* A small reset for the rail and its take-down view only. */
+@layer base {
+  :where(.r87, [data-rail-detail]) {
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  :where(.r87, [data-rail-detail]) :is(*, ::before, ::after) {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
+  :where(.r87, [data-rail-detail]) :is(h1, h2, h3, p) {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+    line-height: inherit;
+  }
+  :where(.r87, [data-rail-detail]) :is(button, a) {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: none;
+  }
+  :where(.r87, [data-rail-detail]) :is(img, svg) {
+    display: block;
+    vertical-align: middle;
+  }
+  :where(.r87, [data-rail-detail]) img {
+    max-width: 100%;
+    height: auto;
+  }
+  :where(.r87, [data-rail-detail]) :focus-visible {
+    outline: 1.5px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 0;
+  }
+}
+
+@utility type-wide {
+  font-stretch: 125%;
+}
+@utility label {
+  font-stretch: 78%;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 420ms var(--ease-settle);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

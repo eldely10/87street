@@ -1290,7 +1290,7 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, renderDetail
   );
 
   return createPortal(
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain px-5 pb-8 pt-6 text-foreground md:p-6" onKeyDown={onKeyDown}>
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} data-rail-detail className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain px-5 pb-8 pt-6 text-foreground md:p-6" onKeyDown={onKeyDown}>
       <div aria-hidden="true" className={`fixed inset-0 bg-background/90 backdrop-blur-xl transition-opacity duration-300 motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`} onClick={dismiss} />
       <button ref={closeRef} type="button" onClick={dismiss} className={`fixed right-4 top-4 z-10 inline-flex items-center gap-2 rounded-full bg-background/80 px-3.5 py-2 text-xs font-medium tracking-wide text-muted-foreground backdrop-blur-md outline-none transition-[opacity,color] duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`}>
         {labels.close}
