@@ -35,13 +35,13 @@ const WORDS: Record<Lang, typeof EN> = {
   },
 };
 
-/** The same type tabs as Shop all (index.html): page dictionary keys and product types. */
+/** The same type tabs as Shop all (index.html), with All last: page dictionary keys and product types. */
 const TABS = [
-  { cat: "", key: "all" },
   { cat: "tee", key: "cShirts" },
   { cat: "pants", key: "cPants" },
   { cat: "shorts", key: "cShorts" },
   { cat: "set", key: "cSets" },
+  { cat: "", key: "all" },
 ] as const;
 
 /** Bumps when the page has loaded the catalogue from the database. */
