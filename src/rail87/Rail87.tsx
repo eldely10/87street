@@ -35,6 +35,15 @@ const WORDS: Record<Lang, typeof EN> = {
   },
 };
 
+/** The same type tabs as Shop all (index.html): page dictionary keys and product types. */
+const TABS = [
+  { cat: "", key: "all" },
+  { cat: "tee", key: "cShirts" },
+  { cat: "pants", key: "cPants" },
+  { cat: "shorts", key: "cShorts" },
+  { cat: "set", key: "cSets" },
+] as const;
+
 /** Bumps when the page has loaded the catalogue from the database. */
 function useCatalogVersion() {
   const [version, setVersion] = React.useState(0);
@@ -156,7 +165,9 @@ export function Rail87({ store }: { store: Store87 }) {
   const maxHeight = useRailHeight();
   const [coarse] = React.useState(() => window.matchMedia("(hover: none)").matches);
   const version = useCatalogVersion();
-  const pieces = React.useMemo(() => railPieces(store), [store, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [cat, setCat] = React.useState("");
+  const allPieces = React.useMemo(() => railPieces(store), [store, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pieces = React.useMemo(() => (cat ? allPieces.filter((p) => p.product.type === cat) : allPieces), [allPieces, cat]);
   const byId = React.useMemo(() => new Map(pieces.map((p) => [p.id, p])), [pieces]);
   const garments = React.useMemo<RailGarment[]>(() => pieces.map(({ id, product, rail }) => ({
     id,
@@ -170,9 +181,41 @@ export function Rail87({ store }: { store: Store87 }) {
   })), [pieces, store, lang]);
   const total = String(pieces.length).padStart(2, "0");
   const heading = `${store.t("ragA")} ${store.t("ragB")}`;
+  const header = (
+    <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col gap-5 px-4 pt-6 sm:px-6 lg:px-10">
+      <div className="flex items-baseline justify-between gap-6">
+        <p className="label">{w.eyebrow}</p>
+        <p className="label hidden text-muted-foreground sm:block">
+          <span className="tabular">{total}</span> {w.onRail}
+        </p>
+      </div>
+      <div role="tablist" aria-label={store.t("cat")} className="flex gap-6 overflow-x-auto [scrollbar-width:none] sm:gap-9">
+        {TABS.map((tab) => (
+          <button key={tab.cat} type="button" role="tab" aria-selected={cat === tab.cat} onClick={() => setCat(tab.cat)} className={`label relative shrink-0 pb-2 transition-colors ${cat === tab.cat ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+            {store.t(tab.key)}
+            <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-foreground transition-transform duration-300 motion-reduce:transition-none ${cat === tab.cat ? "scale-x-100" : "scale-x-0"}`} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  // Nothing of this type hangs on the rail yet (e.g. Sets): keep the tabs and say so.
+  if (!pieces.length) {
+    return (
+      <section id="the-rail" aria-label={heading} className="r87 relative isolate flex w-full flex-col overflow-hidden bg-background pt-10 text-foreground md:min-h-[calc(100svh-var(--navh,122px))]">
+        <StudioLight />
+        {header}
+        <p className="relative z-10 mx-auto my-auto w-full max-w-[1600px] px-4 py-28 text-center text-[15px] text-muted-foreground sm:px-6 lg:px-10">
+          {cat === "set" ? store.t("setsSoon") : store.t("none")}
+        </p>
+      </section>
+    );
+  }
 
   return (
     <ClothingRailHero
+      key={cat || "all"}
       id="the-rail"
       className="r87 flex flex-col pt-10 md:min-h-[calc(100svh-var(--navh,122px))] md:justify-center"
       items={garments}
@@ -181,14 +224,7 @@ export function Rail87({ store }: { store: Store87 }) {
       maxHeight={maxHeight}
       labels={{ front: store.t("vFront"), back: store.t("vBack"), close: w.close, show: w.show }}
       backdrop={<StudioLight />}
-      header={
-        <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-baseline justify-between gap-6 px-4 pt-6 sm:px-6 lg:px-10">
-          <p className="label">{w.eyebrow}</p>
-          <p className="label hidden text-muted-foreground sm:block">
-            <span className="tabular">{total}</span> {w.onRail}
-          </p>
-        </div>
-      }
+      header={header}
       aside={
         <h2 className="type-wide order-last text-balance text-[clamp(2.4rem,5.6vw,5.75rem)] font-extralight leading-[0.95] tracking-[-0.035em] md:order-none">{heading}</h2>
       }
