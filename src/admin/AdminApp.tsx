@@ -6,9 +6,7 @@ import { Wordmark } from "@/components/Wordmark";
 import { useDocumentTitle } from "@/lib/hooks";
 import { supabase } from "@/lib/supabase";
 import { api, describeError, type AdminCatalog } from "./api";
-import CollectionsPage from "./pages/CollectionsPage";
 import LoginPage from "./pages/LoginPage";
-import LookbookPage from "./pages/LookbookPage";
 import OrderPage from "./pages/OrderPage";
 import OrdersPage from "./pages/OrdersPage";
 import OverviewPage from "./pages/OverviewPage";
@@ -102,8 +100,6 @@ const NAV = [
   { to: `${ADMIN_BASE}`, label: "Overview", end: true },
   { to: `${ADMIN_BASE}/products`, label: "Products" },
   { to: `${ADMIN_BASE}/rail`, label: "Rail" },
-  { to: `${ADMIN_BASE}/collections`, label: "Collections" },
-  { to: `${ADMIN_BASE}/lookbook`, label: "Lookbook" },
   { to: `${ADMIN_BASE}/orders`, label: "Orders" },
   { to: `${ADMIN_BASE}/settings`, label: "Settings" },
 ];
@@ -132,7 +128,7 @@ export function Shell({ email, children, account, banner }: { email: string; chi
   );
   const footer = (
     <div className="flex flex-col gap-3 border-t border-ink/10 pt-4 text-[13px]">
-      <Link to="/" target="_blank" className="text-ink/70 hover:text-ink">View store ↗</Link>
+      <a href="/" target="_blank" rel="noreferrer" className="text-ink/70 hover:text-ink">View store ↗</a>
       <p className="truncate text-muted-foreground" title={email}>{email}</p>
       {account ?? <button type="button" onClick={() => supabase?.auth.signOut()} className="self-start text-ink/70 hover:text-ink">Sign out</button>}
     </div>
@@ -141,14 +137,14 @@ export function Shell({ email, children, account, banner }: { email: string; chi
     <div className="min-h-svh bg-plaster text-ink md:grid md:grid-cols-[232px_minmax(0,1fr)]">
       <aside className="tone-bone sticky top-0 hidden h-svh flex-col gap-8 px-4 py-6 md:flex">
         <Link to={`${ADMIN_BASE}`} className="px-3 text-[12px]">
-          <Wordmark name="STILLFORM" />
-          <span className="label mt-1 block text-muted-foreground">Studio</span>
+          <Wordmark name="87 STREET" />
+          <span className="label mt-1 block text-muted-foreground">Admin</span>
         </Link>
         {nav}
         <div className="mt-auto px-3">{footer}</div>
       </aside>
       <div className="tone-bone sticky top-0 z-30 flex h-14 items-center justify-between px-4 md:hidden">
-        <Link to={`${ADMIN_BASE}`} className="text-[12px]"><Wordmark name="STILLFORM" /></Link>
+        <Link to={`${ADMIN_BASE}`} className="text-[12px]"><Wordmark name="87 STREET" /></Link>
         <button type="button" className="label" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Menu"}</button>
       </div>
       {open && (
@@ -173,8 +169,6 @@ export function AdminRoutes() {
       <Route path="products/new" element={<ProductEditorPage />} />
       <Route path="products/:id" element={<ProductEditorPage />} />
       <Route path="rail" element={<RailPage />} />
-      <Route path="collections" element={<CollectionsPage />} />
-      <Route path="lookbook" element={<LookbookPage />} />
       <Route path="orders" element={<OrdersPage />} />
       <Route path="orders/:reference" element={<OrderPage />} />
       <Route path="settings" element={<SettingsPage />} />
@@ -184,13 +178,13 @@ export function AdminRoutes() {
 }
 
 export default function AdminApp() {
-  useDocumentTitle("Studio — STILLFORM");
+  useDocumentTitle("Admin — 87 Street");
   const session = useAdminSession();
   if (!supabase) return <SetupPage />;
   if (session.status === "loading") {
     return (
       <div role="status" aria-label="Checking your session" className="grid min-h-svh place-items-center bg-plaster">
-        <span className="label animate-pulse text-muted-foreground motion-reduce:animate-none">Studio</span>
+        <span className="label animate-pulse text-muted-foreground motion-reduce:animate-none">Admin</span>
       </div>
     );
   }
@@ -198,10 +192,10 @@ export default function AdminApp() {
   if (session.status === "not-admin") {
     return (
       <div className="mx-auto flex min-h-svh max-w-md flex-col justify-center gap-5 px-6">
-        <p className="label text-muted-foreground">Studio</p>
+        <p className="label text-muted-foreground">Admin</p>
         <h1 className="type-wide text-3xl font-extralight">This account isn&rsquo;t an administrator.</h1>
         <p className="text-[14px] leading-relaxed text-muted-foreground">
-          You&rsquo;re signed in as {session.email}. Store owners grant dashboard access in the database; see “Make yourself an administrator” in docs/SETUP.md.
+          You&rsquo;re signed in as {session.email}. Store owners grant dashboard access in the database; see “Make yourself the owner” in docs/ADMIN-87.md.
         </p>
         <Button className="self-start" onClick={() => supabase?.auth.signOut()}>Sign out</Button>
       </div>

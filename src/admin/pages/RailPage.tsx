@@ -11,7 +11,7 @@ type Placement = { productId: string; colorwayId: string };
 const key = (p: Placement) => `${p.productId}:${p.colorwayId}`;
 
 export default function RailPage() {
-  useDocumentTitle("Rail — Studio");
+  useDocumentTitle("Rail — 87 Street admin");
   const { data, refresh } = useAdminData();
   const toast = useToast();
   const [order, setOrder] = React.useState<Placement[]>(data.settings.rail.placements);

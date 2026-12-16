@@ -32,7 +32,7 @@ function Diagram({ layout }: { layout: SpreadLayout }) {
 }
 
 export default function LookbookPage() {
-  useDocumentTitle("Lookbook — Studio");
+  useDocumentTitle("Lookbook — 87 Street admin");
   const { data, refresh } = useAdminData();
   const toast = useToast();
   const confirm = useConfirm();

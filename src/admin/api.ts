@@ -11,6 +11,45 @@ const call = <T,>(fn: string, args?: Record<string, unknown>): Promise<T> =>
 
 export interface AdminCatalog extends Catalog {
   privateSettings: { orderNotificationEmail: string | null; notes: string | null };
+  /** 87 Street fields per product id (supabase/migrations/…_87street.sql). */
+  extras: Record<string, ProductExtras>;
+}
+
+export type Tag = "new" | "best" | "limited";
+export interface FragranceDetails {
+  g: "men" | "women";
+  kind: string;
+  ml: number;
+  tint: string;
+  glass: "clear" | "dark";
+  ratio?: string;
+  /** Which view each shop photo shows, in gallery order: front, side, back, top or bottom. */
+  views: string[];
+  notes: Record<"top" | "heart" | "base", { en: string; es: string }>;
+}
+export interface ProductExtras {
+  brand: string;
+  tags: Tag[];
+  descriptionEs: string;
+  plate: boolean;
+  fragrance: FragranceDetails | null;
+  position: number;
+}
+
+interface ExtrasRow { product_id: string; brand: string; tags: Tag[]; description_es: string; plate: boolean; fragrance: FragranceDetails | null; position: number }
+
+async function loadExtras(): Promise<Record<string, ProductExtras>> {
+  if (__DEMO_DASHBOARD__ || !supabase) return {};
+  const { data, error } = await supabase.from("product_extras").select("*");
+  if (error) throw new BackendError({ message: error.message });
+  return Object.fromEntries((data as ExtrasRow[]).map((r) => [r.product_id, { brand: r.brand, tags: r.tags, descriptionEs: r.description_es, plate: r.plate, fragrance: r.fragrance, position: r.position }]));
+}
+
+async function saveExtras(productId: string, extras: ProductExtras) {
+  if (__DEMO_DASHBOARD__ || !supabase) return;
+  const row: ExtrasRow = { product_id: productId, brand: extras.brand, tags: extras.tags, description_es: extras.descriptionEs, plate: extras.plate, fragrance: extras.fragrance, position: extras.position };
+  const { error } = await supabase.from("product_extras").upsert(row);
+  if (error) throw new BackendError({ message: error.message });
 }
 
 export type OrderStatus = "pending" | "confirmed" | "shipped" | "delivered" | "cancelled";
@@ -57,7 +96,11 @@ export interface Overview {
 
 export const api = {
   isAdmin: () => call<boolean>("is_admin"),
-  catalog: () => call<AdminCatalog>("admin_catalog"),
+  catalog: async (): Promise<AdminCatalog> => {
+    const [catalog, extras] = await Promise.all([call<Omit<AdminCatalog, "extras">>("admin_catalog"), loadExtras()]);
+    return { ...catalog, extras };
+  },
+  saveExtras,
   overview: () => call<Overview>("admin_overview"),
   saveProduct: (p: unknown) => call<{ id: string; slug: string; status: string }>("admin_save_product", { p }),
   setProductStatus: (id: string, status: string) => call<void>("admin_set_product_status", { p_product: id, p_status: status }),

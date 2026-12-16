@@ -16,7 +16,7 @@ const toMajor = (minor: number | null | undefined) => (minor === null || minor =
 const toMinor = (major: string) => (major.trim() === "" ? null : Math.round(parseFloat(major.replace(",", ".")) * 100));
 
 export default function SettingsPage() {
-  useDocumentTitle("Settings — Studio");
+  useDocumentTitle("Settings — 87 Street admin");
   const { data, refresh } = useAdminData();
   const toast = useToast();
   const confirm = useConfirm();
@@ -112,7 +112,7 @@ export default function SettingsPage() {
           </div>
         </Panel>
 
-        <Panel id="checkout" title="Checkout" description="STILLFORM takes orders without card payments: customers choose one of the methods below and you mark orders as paid when the money arrives.">
+        <Panel id="checkout" title="Checkout" description="87 Street takes orders without card payments: customers choose one of the methods below and you mark orders as paid when the money arrives.">
           <div className="flex flex-col gap-5">
             <Toggle checked={checkout.enabled} onChange={(on) => setS({ ...s, checkout: { ...checkout, enabled: on } })} label="Open checkout" description="When closed, customers can browse and fill their bag but can’t place orders." />
             {checkout.enabled && !methods.some((m) => m.enabled) && <Notice tone="attention">Turn on at least one payment method.</Notice>}

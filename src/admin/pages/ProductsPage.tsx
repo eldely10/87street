@@ -15,7 +15,7 @@ const FILTERS = [
 ] as const;
 
 export default function ProductsPage() {
-  useDocumentTitle("Products — Studio");
+  useDocumentTitle("Products — 87 Street admin");
   const { data } = useAdminData();
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = React.useState("");
@@ -46,7 +46,7 @@ export default function ProductsPage() {
 
       {data.products.length === 0 ? (
         <EmptyState title="No products yet." action={<ButtonLink to={`${ADMIN_BASE}/products/new`} variant="primary">Add your first product</ButtonLink>}>
-          Start with one piece: a name, a price, sizes and a front photo are all it takes.
+          Start with one piece: a name, a price, sizes and a shop photo are all it takes.
         </EmptyState>
       ) : products.length === 0 ? (
         <EmptyState title="Nothing matches.">Try a different search or status.</EmptyState>
@@ -56,7 +56,7 @@ export default function ProductsPage() {
             {products.map((product) => {
               const stock = totalStock(product);
               const low = product.variants.some((v) => v.stock <= data.settings.lowStockThreshold);
-              const thumb = mediaSrc(data.media, product.colorways[0]?.media.front);
+              const thumb = mediaSrc(data.media, product.colorways[0]?.media.gallery?.[0] ?? product.colorways[0]?.media.front);
               return (
                 <li key={product.id}>
                   <Link to={`${ADMIN_BASE}/products/${product.id}`} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 transition-colors hover:bg-ink/[0.025] md:grid-cols-[48px_minmax(0,2fr)_110px_100px_120px_70px] md:px-5">
@@ -64,7 +64,7 @@ export default function ProductsPage() {
                     <span className="min-w-0">
                       <span className="block truncate text-[14px] font-medium">{product.name}</span>
                       <span className="block truncate text-[12px] text-muted-foreground">
-                        {categories.get(product.category)} · {product.colorways.length} {product.colorways.length === 1 ? "colour" : "colours"}
+                        {data.extras[product.id]?.brand ? `${data.extras[product.id]!.brand} · ` : ""}{categories.get(product.category)} · {product.colorways.length} {product.colorways.length === 1 ? "colour" : "colours"}
                       </span>
                     </span>
                     <span className="justify-self-end md:justify-self-start"><Badge tone={STATUS_TONE[product.status]}>{STATUS_LABEL[product.status]}</Badge></span>

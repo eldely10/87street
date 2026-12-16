@@ -18,7 +18,7 @@ const TABS = [
 const PAGE = 25;
 
 export default function OrdersPage() {
-  useDocumentTitle("Orders — Studio");
+  useDocumentTitle("Orders — 87 Street admin");
   const { data } = useAdminData();
   const [params, setParams] = useSearchParams();
   const status = params.get("status");

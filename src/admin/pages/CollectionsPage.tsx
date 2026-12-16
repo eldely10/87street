@@ -49,7 +49,7 @@ function ProductList({ ids, onChange, emptyText }: { ids: string[]; onChange: (i
 }
 
 export default function CollectionsPage() {
-  useDocumentTitle("Collections — Studio");
+  useDocumentTitle("Collections — 87 Street admin");
   const { data, refresh } = useAdminData();
   const toast = useToast();
   const confirm = useConfirm();

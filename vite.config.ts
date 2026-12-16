@@ -51,6 +51,15 @@ export default defineConfig(({ mode }) => ({
   // Lets two dev servers (demo and live-backend tests) run side by side.
   cacheDir: process.env.VITE_CACHE_DIR ?? "node_modules/.vite",
   test: { include: ["src/**/*.test.ts"] },
+  // Two pages: the 87 Street store (index.html) and its admin (admin/index.html).
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        admin: fileURLToPath(new URL("./admin/index.html", import.meta.url)),
+      },
+    },
+  },
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
