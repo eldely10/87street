@@ -75,7 +75,7 @@ for (const p of PRODUCTS) {
   for (const [i, c] of p.colors.entries()) {
     colorways.push([q(p.id), q(c), q(title(c)), q(COLORS[c]), String(i + 1)]);
     const photo = p.photos?.[c];
-    if (photo) colorwayMedia.push([q(p.id), q(c), q("gallery"), "0", q(await mediaFor(photo, `${p.brand} ${p.name}, ${c}`))]);
+    if (photo) colorwayMedia.push([q(p.id), q(c), q("gallery"), "0", q(await mediaFor(photo, `${[p.brand, p.name].filter(Boolean).join(" ")}, ${c}`))]);
     for (const s of p.sizes) variants.push([q(sku(p.id, c, s)), q(p.id), q(c), q(s), String(STOCK)]);
   }
 }
@@ -89,7 +89,7 @@ for (const { p, r } of railOrder) {
   for (const view of ["front", "back", "side"]) {
     if (view === "back" && !r.back) continue;
     const src = `/media/87/rail/${r.key}-${view}.webp`;
-    colorwayMedia.push([q(p.id), q(r.colour), q(view), "0", q(await mediaFor(src, `${p.brand} ${p.name}, ${r.colour}, ${view} view on a hanger`))]);
+    colorwayMedia.push([q(p.id), q(r.colour), q(view), "0", q(await mediaFor(src, `${[p.brand, p.name].filter(Boolean).join(" ")}, ${r.colour}, ${view} view on a hanger`))]);
   }
   rail.push([q(p.id), q(r.colour), String(rail.length)]);
 }
