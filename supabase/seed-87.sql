@@ -90,6 +90,9 @@ begin
     ('m87-rail-mm-jean-blue-front', '/media/87/rail/mm-jean-blue-front.webp', 'Mixed Motion Light Wash Jean, denim, front view on a hanger', 645, 1000, 'supplied'),
     ('m87-rail-mm-jean-blue-back', '/media/87/rail/mm-jean-blue-back.webp', 'Mixed Motion Light Wash Jean, denim, back view on a hanger', 645, 1000, 'supplied'),
     ('m87-rail-mm-jean-blue-side', '/media/87/rail/mm-jean-blue-side.webp', 'Mixed Motion Light Wash Jean, denim, side view on a hanger', 645, 1000, 'supplied'),
+    ('m87-rail-duaa-short-front', '/media/87/rail/duaa-short-front.webp', 'DUAA Logo Denim Short, denim, front view on a hanger', 645, 1000, 'supplied'),
+    ('m87-rail-duaa-short-back', '/media/87/rail/duaa-short-back.webp', 'DUAA Logo Denim Short, denim, back view on a hanger', 645, 1000, 'supplied'),
+    ('m87-rail-duaa-short-side', '/media/87/rail/duaa-short-side.webp', 'DUAA Logo Denim Short, denim, side view on a hanger', 645, 1000, 'supplied'),
     ('m87-uomo-front', '/media/87/uomo-front.webp', 'Valentino Uomo Born in Roma, front view', 640, 920, 'supplied'),
     ('m87-uomo-side', '/media/87/uomo-side.webp', 'Valentino Uomo Born in Roma, side view', 640, 920, 'supplied'),
     ('m87-uomo-back', '/media/87/uomo-back.webp', 'Valentino Uomo Born in Roma, back view', 640, 920, 'supplied'),
@@ -262,6 +265,9 @@ begin
     ('mm2', 'denim', 'front', 0, 'm87-rail-mm-jean-blue-front'),
     ('mm2', 'denim', 'back', 0, 'm87-rail-mm-jean-blue-back'),
     ('mm2', 'denim', 'side', 0, 'm87-rail-mm-jean-blue-side'),
+    ('du1', 'denim', 'front', 0, 'm87-rail-duaa-short-front'),
+    ('du1', 'denim', 'back', 0, 'm87-rail-duaa-short-back'),
+    ('du1', 'denim', 'side', 0, 'm87-rail-duaa-short-side'),
     ('f5', 'bottle', 'gallery', 0, 'm87-uomo-front'),
     ('f5', 'bottle', 'gallery', 1, 'm87-uomo-side'),
     ('f5', 'bottle', 'gallery', 2, 'm87-uomo-back'),
@@ -397,7 +403,8 @@ begin
     ('as11', 'black', 11),
     ('as12', 'grey', 12),
     ('mm1', 'black', 13),
-    ('mm2', 'denim', 14)
+    ('mm2', 'denim', 14),
+    ('du1', 'denim', 15)
   on conflict do nothing;
 
   insert into public.store_settings (id) values (true) on conflict do nothing;
