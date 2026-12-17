@@ -391,7 +391,7 @@ footer .fine{grid-column:1/-1;display:flex;justify-content:space-between;flex-wr
     <div><h3 data-i18n="nShop">Shop</h3><a href="#shop" data-i18n="shopH">Shop all</a><a href="#shop" data-i18n="tNew">New arrivals</a><a href="#shop" data-i18n="tLim">Limited</a></div>
     <div><h3 data-i18n="nFrag">Fragrance</h3><a href="#fragrance" data-i18n="fMen">Men</a><a href="#fragrance" data-i18n="fWomen">Women</a></div>
     <div><h3 data-i18n="help">Help</h3><a href="#top" data-i18n="ship">Shipping and returns</a></div>
-    <div class="fine"><span>© <span id="yr"></span> 87 Street</span><span data-i18n="demo">Demo store: no payments are taken yet.</span></div>
+    <div class="fine"><span>© <span id="yr"></span> 87 Street</span><span data-i18n="demo" id="demoNote">Demo store: no payments are taken yet.</span></div>
   </div>
 </footer>
 
@@ -514,10 +514,15 @@ footer .fine{grid-column:1/-1;display:flex;justify-content:space-between;flex-wr
 .co .wrap{padding-top:28px;padding-bottom:60px}
 .co .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
 .co .g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
-.co form{display:grid;gap:14px}
+.co .bag{display:grid;gap:12px}
+.co .bag .it{animation:none}
 .co h2{font-size:28px;margin-bottom:6px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.co label span{display:block;font-size:13px;color:var(--ink2);margin-bottom:6px}
+.rad span{display:flex;align-items:center;gap:10px}
+.osum .btn{margin-top:6px}
+.osum .note{margin:0}
+.osum .err:empty{display:none}
+.wheel{width:44px;height:44px;margin:0 auto 24px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--ink);animation:wheel .9s linear infinite}
+@keyframes wheel{to{transform:rotate(360deg)}}
 .rad{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .3s}
 .rad:has(input:checked){border-color:var(--ink)}
 .rad input{accent-color:#141210;width:18px;height:18px}
@@ -529,7 +534,7 @@ footer .fine{grid-column:1/-1;display:flex;justify-content:space-between;flex-wr
 .ok .ck svg{width:40px;fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .9s var(--e1) .2s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .ok p{color:var(--ink2)}
-@media (max-width:860px){.co .g{grid-template-columns:minmax(0,1fr)}.osum{position:static;order:-1}}
+@media (max-width:860px){.co .g{grid-template-columns:minmax(0,1fr)}.osum{position:static}}
 }</style>
 <div class="co" id="co" role="dialog" aria-modal="true" aria-label="Checkout" hidden>
   <div class="wrap">
@@ -721,9 +726,9 @@ footer a{color:#c4c4c4}
    EDIT YOUR STORE HERE
    Products and fragrances live in the two lists below.
    photo: leave empty to show the 3D model, or put an image file path.
-   CHECKOUT_URL: paste a payment link (Stripe, Shopify, Square) to take real payments.
+   Payments: Buy at checkout opens Stripe through the stripe-checkout
+   function (supabase/functions/stripe-checkout), set up once in Supabase.
    ===================================================== */
-const CHECKOUT_URL = '';
 
 const COLORS = {grey:'#6f7466', sky:'#A9C4E8', forest:'#1F5B3A', red:'#B0141B', crimson:'#A3121B', black:'#1d1d20', tan:'#a87b4f', olive:'#5e6e32', denim:'#a9bcd6', khaki:'#a88f6c', brown:'#5a3a2a', cream:'#ece4d3', white:'#f4f3ef', houndstooth:'#8a6a4c'};
 
@@ -802,8 +807,8 @@ const FRAGRANCES = [
 
 /* ---------- words, English and Spanish ---------- */
 const T = {
- en:{soldOut:'Sold out',fewLeft:'Only {n} left',nShop:'Shop',nNew:'New',promoA:'Free US shipping over $300',promoB:'New Almost Someday pieces just landed',shopNow:'Shop now',nFrag:'Fragrance',nAbout:'About',kick:'Bayside, Miami',h1a:'Make the difference.',h1b:'Wear different.',heroSub:"Streetwear picked by hand in Bayside, Miami. Small runs. When it's gone, it's gone.",shopDrop:'Shop the drop',dropsH:'This week at 87',tNew:'New arrivals',tBest:'Best sellers',tLim:'Limited',sample:'Prices shown are placeholders for now.',shopH:'Shop all',search:'Search',searchPh:'Search jeans, sweatpants, caps',cat:'Category',size:'Size',sort:'Sort',color:'Color',upTo:'Up to',drag:'Drag any piece to turn it in 3D.',aboutH:'From Bayside, for the street.',aboutP1:'87 Street is a Miami label made a few blocks from the water. Heavy cotton, clean cuts, black and white. Nothing loud except the fit.',aboutP2:"We drop in small runs and we don't restock limited pieces. If you see it and want it, take it.",f1:'gsm cotton fleece',f2:'numbered limited pieces',f3:'free US shipping from',aboutNote:"Sample brand story and figures. Tell me yours and I'll swap them in.",teaseH:'Now in fragrance.',teaseP:'Colognes for him, perfumes for her. Same black and white attitude, in a bottle.',teaseB:'Smell the drop',fKick:'87 Street Fragrance',fH:'The last thing they remember.',fP:'Colognes and perfumes for him and for her. Press and hold a bottle to spray it and read its notes.',fAll:'All',fMen:'Men',fWomen:'Women',fzHint:'Arrástralo para girarlo. Arrastra arriba o abajo para ver la tapa y la base.',vTop:'Arriba',fzHint1:'Arrástralo para girarlo.',vBottom:'Abajo',fzHint:'Drag to turn it. Drag up or down to see the top and bottom.',vTop:'Top',fzHint1:'Drag to turn it.',vBottom:'Bottom',fSample:'Sample fragrances and prices. Send me yours and they go right here.',fooP:'Luxury streetwear and fragrance. Bayside, Miami.',help:'Help',ship:'Shipping and returns',demo:'Demo store: no payments are taken yet.',vFront:'Front',vSide:'Side',vBack:'Back',dragHint:'Drag to turn. Scroll or pinch to zoom.',add:'Add to cart',added:'Added',buyNow:'Buy now',shipNote:'Free US shipping over $300. Easy 30 day returns.',cartH:'Your cart',subtotal:'Subtotal',checkout:'Checkout',empty:'Your cart is empty.',keep:'Keep shopping',remove:'Remove',freeLeft:'You are {x} away from free shipping.',freeYes:'You get free shipping.',pickSize:'Pick a size first.',allCat:'All categories',cShirts:'Shirts',cPants:'Pants',cShorts:'Shorts',cSets:'Sets',setsSoon:'New sets are on the way. Check back soon.',allSize:'All sizes',sFeat:'Featured',sLow:'Price: low to high',sHigh:'Price: high to low',sNew:'Newest',items:'{n} pieces',none:'Nothing matches. Try fewer filters.',reset:'Clear filters',all:'All',ragAvail:'See availability',ragTops:'Tops',ragBots:'Bottoms',ragNote:'RAG prices converted from naira and shown as placeholders.',ragA:'See it',ragB:'yourself.',close:'Close',sky:'Sky',forest:'Forest',red:'Red',crimson:'Crimson',tee:'Tees',hoodie:'Hoodies',pants:'Pants',shorts:'Shorts',cap:'Caps',jacket:'Jackets',black:'Black',white:'White',grey:'Grey',bone:'Bone',tan:'Tan',olive:'Olive',denim:'Light blue',khaki:'Khaki',brown:'Brown',cream:'Cream',houndstooth:'Houndstooth',quick:'Quick add',tNewB:'New',tLimB:'Limited',tBestB:'Best seller',coH:'Checkout',contact:'Contact',email:'Email',fname:'Full name',addr:'Address',city:'City',zip:'ZIP code',phone:'Phone',shipH:'Shipping',std:'Standard, 3 to 5 days',exp:'Express, 1 to 2 days',free:'Free',summary:'Order summary',shipping:'Shipping',total:'Total',place:'Place order',pay:'Continue to payment',okH:'Order confirmed.',okP:'Thanks {name}. Your order {num} is in. We will contact you at {email}.',okDemo:'Demo store: no payment was taken.',back:'Back to the store',req:'Fill in every field to continue.',spray:'Press and hold to spray',sprayed:'Notes revealed',top:'Top',heart:'Heart',base:'Base',wishEmpty:'Tap the heart on any piece to save it.',wishH:'Saved',qty:'Qty'},
- es:{soldOut:'Agotado',fewLeft:'Solo quedan {n}',nShop:'Tienda',nNew:'Nuevo',promoA:'Envío gratis en EE. UU. desde $300',promoB:'Llegaron piezas nuevas de Almost Someday',shopNow:'Comprar',nFrag:'Fragancias',nAbout:'Nosotros',kick:'Bayside, Miami',h1a:'Marca la diferencia.',h1b:'Vístete diferente.',heroSub:'Streetwear escogido a mano en Bayside, Miami. Tiradas cortas. Cuando se acaba, se acaba.',shopDrop:'Ver la colección',dropsH:'Esta semana en 87',tNew:'Novedades',tBest:'Más vendidos',tLim:'Edición limitada',sample:'Los precios mostrados son provisionales por ahora.',shopH:'Toda la tienda',search:'Buscar',searchPh:'Busca jeans, pants, gorras',cat:'Categoría',size:'Talla',sort:'Ordenar',color:'Color',upTo:'Hasta',drag:'Arrastra cualquier prenda para girarla en 3D.',aboutH:'De Bayside, para la calle.',aboutP1:'87 Street es una marca de Miami hecha a pocas cuadras del agua. Algodón grueso, cortes limpios, negro y blanco. Nada ruidoso excepto el fit.',aboutP2:'Lanzamos en tiradas cortas y no reponemos las piezas limitadas. Si la ves y la quieres, llévatela.',f1:'g de felpa de algodón',f2:'piezas limitadas numeradas',f3:'envío gratis en EE. UU. desde',aboutNote:'Historia y cifras de muestra. Cuéntame las tuyas y las cambio.',teaseH:'Ahora en fragancias.',teaseP:'Colonias para él, perfumes para ella. La misma actitud en blanco y negro, en una botella.',teaseB:'Descubre las fragancias',fKick:'Fragancias 87 Street',fH:'Lo último que recuerdan.',fP:'Colonias y perfumes para él y para ella. Mantén presionada una botella para rociarla y ver sus notas.',fAll:'Todas',fMen:'Hombre',fWomen:'Mujer',fSample:'Fragancias y precios de muestra. Envíame las tuyas y van aquí mismo.',fooP:'Streetwear de lujo y fragancias. Bayside, Miami.',help:'Ayuda',ship:'Envíos y devoluciones',demo:'Tienda de demostración: aún no se cobran pagos.',vFront:'Frente',vSide:'Lado',vBack:'Espalda',dragHint:'Arrastra para girar. Desliza o pellizca para acercar.',add:'Agregar al carrito',added:'Agregado',buyNow:'Comprar ahora',shipNote:'Envío gratis en EE. UU. desde $300. Devoluciones fáciles en 30 días.',cartH:'Tu carrito',subtotal:'Subtotal',checkout:'Pagar',empty:'Tu carrito está vacío.',keep:'Seguir comprando',remove:'Quitar',freeLeft:'Te faltan {x} para el envío gratis.',freeYes:'Tienes envío gratis.',pickSize:'Primero elige una talla.',allCat:'Todas las categorías',cShirts:'Camisas',cPants:'Pantalones',cShorts:'Shorts',cSets:'Conjuntos',setsSoon:'Los conjuntos nuevos vienen en camino. Vuelve pronto.',allSize:'Todas las tallas',sFeat:'Destacados',sLow:'Precio: menor a mayor',sHigh:'Precio: mayor a menor',sNew:'Lo más nuevo',items:'{n} piezas',none:'No hay resultados. Prueba con menos filtros.',reset:'Borrar filtros',all:'Todos',ragAvail:'Ver disponibilidad',ragTops:'Arriba',ragBots:'Abajo',ragNote:'Precios de RAG convertidos de nairas y mostrados como provisionales.',ragA:'Míralo',ragB:'tú mismo.',close:'Cerrar',sky:'Celeste',forest:'Bosque',red:'Rojo',crimson:'Carmesí',tee:'Camisetas',hoodie:'Hoodies',pants:'Pantalones',shorts:'Shorts',cap:'Gorras',jacket:'Chaquetas',black:'Negro',white:'Blanco',grey:'Gris',bone:'Hueso',tan:'Canela',olive:'Oliva',denim:'Azul claro',khaki:'Caqui',brown:'Marrón',cream:'Crema',houndstooth:'Pata de gallo',quick:'Agregar rápido',tNewB:'Nuevo',tLimB:'Limitado',tBestB:'Más vendido',coH:'Pago',contact:'Contacto',email:'Correo',fname:'Nombre completo',addr:'Dirección',city:'Ciudad',zip:'Código postal',phone:'Teléfono',shipH:'Envío',std:'Estándar, 3 a 5 días',exp:'Exprés, 1 a 2 días',free:'Gratis',summary:'Resumen del pedido',shipping:'Envío',total:'Total',place:'Realizar pedido',pay:'Continuar al pago',okH:'Pedido confirmado.',okP:'Gracias {name}. Tu pedido {num} está hecho. Te contactaremos en {email}.',okDemo:'Tienda de demostración: no se cobró ningún pago.',back:'Volver a la tienda',req:'Completa todos los campos para continuar.',spray:'Mantén presionado para rociar',sprayed:'Notas reveladas',top:'Salida',heart:'Corazón',base:'Fondo',wishEmpty:'Toca el corazón de cualquier prenda para guardarla.',wishH:'Guardados',qty:'Cant.'}
+ en:{soldOut:'Sold out',fewLeft:'Only {n} left',nShop:'Shop',nNew:'New',promoA:'Free US shipping over $300',promoB:'New Almost Someday pieces just landed',shopNow:'Shop now',nFrag:'Fragrance',nAbout:'About',kick:'Bayside, Miami',h1a:'Make the difference.',h1b:'Wear different.',heroSub:"Streetwear picked by hand in Bayside, Miami. Small runs. When it's gone, it's gone.",shopDrop:'Shop the drop',dropsH:'This week at 87',tNew:'New arrivals',tBest:'Best sellers',tLim:'Limited',sample:'Prices shown are placeholders for now.',shopH:'Shop all',search:'Search',searchPh:'Search jeans, sweatpants, caps',cat:'Category',size:'Size',sort:'Sort',color:'Color',upTo:'Up to',drag:'Drag any piece to turn it in 3D.',aboutH:'From Bayside, for the street.',aboutP1:'87 Street is a Miami label made a few blocks from the water. Heavy cotton, clean cuts, black and white. Nothing loud except the fit.',aboutP2:"We drop in small runs and we don't restock limited pieces. If you see it and want it, take it.",f1:'gsm cotton fleece',f2:'numbered limited pieces',f3:'free US shipping from',aboutNote:"Sample brand story and figures. Tell me yours and I'll swap them in.",teaseH:'Now in fragrance.',teaseP:'Colognes for him, perfumes for her. Same black and white attitude, in a bottle.',teaseB:'Smell the drop',fKick:'87 Street Fragrance',fH:'The last thing they remember.',fP:'Colognes and perfumes for him and for her. Press and hold a bottle to spray it and read its notes.',fAll:'All',fMen:'Men',fWomen:'Women',fzHint:'Arrástralo para girarlo. Arrastra arriba o abajo para ver la tapa y la base.',vTop:'Arriba',fzHint1:'Arrástralo para girarlo.',vBottom:'Abajo',fzHint:'Drag to turn it. Drag up or down to see the top and bottom.',vTop:'Top',fzHint1:'Drag to turn it.',vBottom:'Bottom',fSample:'Sample fragrances and prices. Send me yours and they go right here.',fooP:'Luxury streetwear and fragrance. Bayside, Miami.',help:'Help',ship:'Shipping and returns',demo:'Demo store: no payments are taken yet.',vFront:'Front',vSide:'Side',vBack:'Back',dragHint:'Drag to turn. Scroll or pinch to zoom.',add:'Add to cart',added:'Added',buyNow:'Buy now',shipNote:'Free US shipping over $300. Easy 30 day returns.',cartH:'Your cart',subtotal:'Subtotal',checkout:'Checkout',empty:'Your cart is empty.',keep:'Keep shopping',remove:'Remove',freeLeft:'You are {x} away from free shipping.',freeYes:'You get free shipping.',pickSize:'Pick a size first.',allCat:'All categories',cShirts:'Shirts',cPants:'Pants',cShorts:'Shorts',cSets:'Sets',setsSoon:'New sets are on the way. Check back soon.',allSize:'All sizes',sFeat:'Featured',sLow:'Price: low to high',sHigh:'Price: high to low',sNew:'Newest',items:'{n} pieces',none:'Nothing matches. Try fewer filters.',reset:'Clear filters',all:'All',ragAvail:'See availability',ragTops:'Tops',ragBots:'Bottoms',ragNote:'RAG prices converted from naira and shown as placeholders.',ragA:'See it',ragB:'yourself.',close:'Close',sky:'Sky',forest:'Forest',red:'Red',crimson:'Crimson',tee:'Tees',hoodie:'Hoodies',pants:'Pants',shorts:'Shorts',cap:'Caps',jacket:'Jackets',black:'Black',white:'White',grey:'Grey',bone:'Bone',tan:'Tan',olive:'Olive',denim:'Light blue',khaki:'Khaki',brown:'Brown',cream:'Cream',houndstooth:'Houndstooth',quick:'Quick add',tNewB:'New',tLimB:'Limited',tBestB:'Best seller',coH:'Checkout',contact:'Contact',phone:'Phone',shipH:'Shipping',std:'Standard, 3 to 5 days',exp:'Express, 1 to 2 days',free:'Free',summary:'Summary',shipping:'Shipping',total:'Total',okH:'Thank you.',okP:'Thanks {name}. Your payment went through. We will be in touch at {email}. Reference {num}.',buy:'Buy',paying:'Opening secure payment…',payNote:"Next you enter your email, address and card on Stripe's secure page.",paySoon:'Card payments are being set up. Check back soon.',payFail:'We could not open the payment page. Try again in a moment.',noStock:'Some pieces in your bag just sold out. Check your bag and try again.',payCheck:'Confirming your payment…',okWait:'Thanks. Your bank is still confirming the payment. We will be in touch once it clears.',payOops:'We could not confirm your payment here.',payLost:'If your card was charged, your purchase is safe and we will be in touch by email.',back:'Back to the store',spray:'Press and hold to spray',sprayed:'Notes revealed',top:'Top',heart:'Heart',base:'Base',wishEmpty:'Tap the heart on any piece to save it.',wishH:'Saved',qty:'Qty'},
+ es:{soldOut:'Agotado',fewLeft:'Solo quedan {n}',nShop:'Tienda',nNew:'Nuevo',promoA:'Envío gratis en EE. UU. desde $300',promoB:'Llegaron piezas nuevas de Almost Someday',shopNow:'Comprar',nFrag:'Fragancias',nAbout:'Nosotros',kick:'Bayside, Miami',h1a:'Marca la diferencia.',h1b:'Vístete diferente.',heroSub:'Streetwear escogido a mano en Bayside, Miami. Tiradas cortas. Cuando se acaba, se acaba.',shopDrop:'Ver la colección',dropsH:'Esta semana en 87',tNew:'Novedades',tBest:'Más vendidos',tLim:'Edición limitada',sample:'Los precios mostrados son provisionales por ahora.',shopH:'Toda la tienda',search:'Buscar',searchPh:'Busca jeans, pants, gorras',cat:'Categoría',size:'Talla',sort:'Ordenar',color:'Color',upTo:'Hasta',drag:'Arrastra cualquier prenda para girarla en 3D.',aboutH:'De Bayside, para la calle.',aboutP1:'87 Street es una marca de Miami hecha a pocas cuadras del agua. Algodón grueso, cortes limpios, negro y blanco. Nada ruidoso excepto el fit.',aboutP2:'Lanzamos en tiradas cortas y no reponemos las piezas limitadas. Si la ves y la quieres, llévatela.',f1:'g de felpa de algodón',f2:'piezas limitadas numeradas',f3:'envío gratis en EE. UU. desde',aboutNote:'Historia y cifras de muestra. Cuéntame las tuyas y las cambio.',teaseH:'Ahora en fragancias.',teaseP:'Colonias para él, perfumes para ella. La misma actitud en blanco y negro, en una botella.',teaseB:'Descubre las fragancias',fKick:'Fragancias 87 Street',fH:'Lo último que recuerdan.',fP:'Colonias y perfumes para él y para ella. Mantén presionada una botella para rociarla y ver sus notas.',fAll:'Todas',fMen:'Hombre',fWomen:'Mujer',fSample:'Fragancias y precios de muestra. Envíame las tuyas y van aquí mismo.',fooP:'Streetwear de lujo y fragancias. Bayside, Miami.',help:'Ayuda',ship:'Envíos y devoluciones',demo:'Tienda de demostración: aún no se cobran pagos.',vFront:'Frente',vSide:'Lado',vBack:'Espalda',dragHint:'Arrastra para girar. Desliza o pellizca para acercar.',add:'Agregar al carrito',added:'Agregado',buyNow:'Comprar ahora',shipNote:'Envío gratis en EE. UU. desde $300. Devoluciones fáciles en 30 días.',cartH:'Tu carrito',subtotal:'Subtotal',checkout:'Pagar',empty:'Tu carrito está vacío.',keep:'Seguir comprando',remove:'Quitar',freeLeft:'Te faltan {x} para el envío gratis.',freeYes:'Tienes envío gratis.',pickSize:'Primero elige una talla.',allCat:'Todas las categorías',cShirts:'Camisas',cPants:'Pantalones',cShorts:'Shorts',cSets:'Conjuntos',setsSoon:'Los conjuntos nuevos vienen en camino. Vuelve pronto.',allSize:'Todas las tallas',sFeat:'Destacados',sLow:'Precio: menor a mayor',sHigh:'Precio: mayor a menor',sNew:'Lo más nuevo',items:'{n} piezas',none:'No hay resultados. Prueba con menos filtros.',reset:'Borrar filtros',all:'Todos',ragAvail:'Ver disponibilidad',ragTops:'Arriba',ragBots:'Abajo',ragNote:'Precios de RAG convertidos de nairas y mostrados como provisionales.',ragA:'Míralo',ragB:'tú mismo.',close:'Cerrar',sky:'Celeste',forest:'Bosque',red:'Rojo',crimson:'Carmesí',tee:'Camisetas',hoodie:'Hoodies',pants:'Pantalones',shorts:'Shorts',cap:'Gorras',jacket:'Chaquetas',black:'Negro',white:'Blanco',grey:'Gris',bone:'Hueso',tan:'Canela',olive:'Oliva',denim:'Azul claro',khaki:'Caqui',brown:'Marrón',cream:'Crema',houndstooth:'Pata de gallo',quick:'Agregar rápido',tNewB:'Nuevo',tLimB:'Limitado',tBestB:'Más vendido',coH:'Pago',contact:'Contacto',phone:'Teléfono',shipH:'Envío',std:'Estándar, 3 a 5 días',exp:'Exprés, 1 a 2 días',free:'Gratis',summary:'Resumen',shipping:'Envío',total:'Total',okH:'Gracias.',okP:'Gracias {name}. Tu pago se realizó. Te escribiremos a {email}. Referencia {num}.',buy:'Comprar',paying:'Abriendo el pago seguro…',payNote:'Luego pones tu correo, dirección y tarjeta en la página segura de Stripe.',paySoon:'Estamos activando los pagos con tarjeta. Vuelve pronto.',payFail:'No pudimos abrir la página de pago. Inténtalo de nuevo en un momento.',noStock:'Algunas piezas de tu bolsa se acaban de agotar. Revisa tu bolsa e inténtalo de nuevo.',payCheck:'Confirmando tu pago…',okWait:'Gracias. Tu banco aún está confirmando el pago. Te escribiremos cuando se confirme.',payOops:'No pudimos confirmar tu pago aquí.',payLost:'Si se cobró tu tarjeta, tu compra está segura y te escribiremos por correo.',back:'Volver a la tienda',spray:'Mantén presionado para rociar',sprayed:'Notas reveladas',top:'Salida',heart:'Corazón',base:'Fondo',wishEmpty:'Toca el corazón de cualquier prenda para guardarla.',wishH:'Guardados',qty:'Cant.'}
 };
 
 /* ---------- helpers ---------- */
@@ -1224,7 +1229,7 @@ function countBadges(){
 }
 $('#items').addEventListener('click', e => {
   const q = e.target.closest('[data-q]'), r = e.target.closest('[data-rm]');
-  if (q){ const it = cart.find(i => i.key === q.dataset.q); it.qty += +q.dataset.d; if (it.qty < 1) cart = cart.filter(i => i !== it); }
+  if (q){ const it = cart.find(i => i.key === q.dataset.q); it.qty = Math.min(10, it.qty + +q.dataset.d); if (it.qty < 1) cart = cart.filter(i => i !== it); }
   if (r) cart = cart.filter(i => i.key !== r.dataset.rm);
   if (e.target.closest('#keep')){ closeAll(); go('shop'); return; }
   if (q || r){ store.set('cart', cart); renderCart(); }
@@ -1287,53 +1292,87 @@ $('#pmAdd').addEventListener('click', e => { if (needSize()) return; addToCart(o
 $('#pmBuy').addEventListener('click', () => { if (needSize()) return; addToCart(openId, pick.size, pick.color, pick.qty); closeAll(); openCheckout(); });
 addEventListener('keydown', e => { if (e.key === 'Escape'){ if ($('#co').classList.contains('on')) closeCheckout(); else if (fzOn) closeFz(); else closeAll(); } });
 
-/* ---------- checkout ---------- */
-let ship = 'std', lastOrder = null;
+/* ---------- checkout: the bag, then Stripe's secure payment page ---------- */
+let ship = 'std', lastOrder = null, payReady = null, paying = false;
 const shipCost = () => ship === 'exp' ? 18 : (subtotal() >= FREE_SHIP ? 0 : 8);
-function renderCheckout(order){
+const payUrl = () => /^https:\/\//.test(DB_URL) ? DB_URL.replace(/\/+$/, '') + '/functions/v1/stripe-checkout' : '';
+const payPost = body => fetch(payUrl(), {method:'POST', body:JSON.stringify(body), headers:{'content-type':'application/json', ...(DB_KEY ? {apikey:DB_KEY} : {}), ...(DB_KEY.startsWith('eyJ') ? {authorization:'Bearer ' + DB_KEY} : {})}});
+/* asks the stripe-checkout function whether card payments are set up */
+async function checkPay(){
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
+  try { const r = payUrl() && await fetch(payUrl(), {signal:ctl.signal}); payReady = Boolean(r && r.ok && (await r.json()).ready === true); }
+  catch (e) { payReady = false; } finally { clearTimeout(timer); }
+  $('#demoNote').hidden = payReady;
+  if ($('#co').classList.contains('on') && !lastOrder) renderCheckout();
+}
+function renderCheckout(state){
   const body = $('#coBody');
-  if (order){
-    body.innerHTML = `<div class="ok"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>${t('okH')}</h2><p>${esc(t('okP', {name:order.name.split(' ')[0], num:order.num, email:order.email}))}</p><p class="note">${t('okDemo')}</p><button class="btn solid" type="button" id="okBack" data-hover><span>${t('back')}</span></button></div>`;
+  if (state){
+    if (state.wait){ body.innerHTML = `<div class="ok"><div class="wheel" aria-hidden="true"></div><h2>${t('payCheck')}</h2></div>`; return; }
+    const msg = state.fail ? t('payLost') : state.pending ? t('okWait') : t('okP', {name:(state.name || '').split(' ')[0], num:state.num, email:state.email}).replace(/\s+([.,])/g, '$1');
+    body.innerHTML = `<div class="ok">${state.fail ? '' : '<div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'}<h2>${state.fail ? t('payOops') : t('okH')}</h2><p>${esc(msg)}</p><button class="btn solid" type="button" id="okBack" data-hover><span>${t('back')}</span></button></div>`;
     return;
   }
-  const s = subtotal(), sc = shipCost();
-  const v = id => esc($('#'+id)?.value || '');
-  body.innerHTML = `<div class="g"><form id="coF" novalidate>
+  const s = subtotal(), sc = shipCost(), off = payReady === false || paying;
+  body.innerHTML = `<div class="g"><div class="bag">
     <h2>${t('coH')}</h2>
-    <label><span>${t('email')}</span><div class="field"><input id="cE" type="email" autocomplete="email" required value="${v('cE')}"></div></label>
-    <label><span>${t('fname')}</span><div class="field"><input id="cN" autocomplete="name" required value="${v('cN')}"></div></label>
-    <label><span>${t('addr')}</span><div class="field"><input id="cA" autocomplete="street-address" required value="${v('cA')}"></div></label>
-    <div class="two"><label><span>${t('city')}</span><div class="field"><input id="cC" autocomplete="address-level2" required value="${v('cC')}"></div></label><label><span>${t('zip')}</span><div class="field"><input id="cZ" autocomplete="postal-code" inputmode="numeric" required value="${v('cZ')}"></div></label></div>
-    <h2 style="font-size:20px;margin-top:10px">${t('shipH')}</h2>
-    <label class="rad"><span style="margin:0;color:var(--ink)"><input type="radio" name="sh" value="std" ${ship==='std'?'checked':''}> ${t('std')}</span><b>${s >= FREE_SHIP ? t('free') : money(8)}</b></label>
-    <label class="rad"><span style="margin:0;color:var(--ink)"><input type="radio" name="sh" value="exp" ${ship==='exp'?'checked':''}> ${t('exp')}</span><b>${money(18)}</b></label>
-    <p class="err" id="coE" aria-live="polite"></p>
-    <button class="btn solid full" type="submit" data-hover><span>${CHECKOUT_URL ? t('pay') : t('place')} · ${money(s + sc)}</span></button>
-    <p class="note" style="margin:0">${CHECKOUT_URL ? '' : t('okDemo').replace(/:.*/, ': ') + (lang==='es'?'este botón no cobra.':'this button takes no payment.')}</p>
-  </form>
+    <div>${cart.map(i => { const p = find(i.id); return `<div class="it"><div class="th">${thumb(i)}</div><div><h3>${esc(p.name)}</h3><div class="meta">${esc(i.size)}${i.color ? ' · ' + t(i.color) : ''} · ${t('qty')} ${i.qty}</div></div><div class="pr">${money(p.price*i.qty)}</div></div>`; }).join('')}</div>
+    <h2 style="font-size:20px;margin-top:22px">${t('shipH')}</h2>
+    <label class="rad"><span><input type="radio" name="sh" value="std" ${ship==='std'?'checked':''}> ${t('std')}</span><b>${s >= FREE_SHIP ? t('free') : money(8)}</b></label>
+    <label class="rad"><span><input type="radio" name="sh" value="exp" ${ship==='exp'?'checked':''}> ${t('exp')}</span><b>${money(18)}</b></label>
+  </div>
   <aside class="osum"><h2 style="font-size:20px">${t('summary')}</h2>
-    ${cart.map(i => { const p = find(i.id); return `<div class="ln"><span>${esc(p.name)} · ${esc(i.size)} × ${i.qty}</span><span>${money(p.price*i.qty)}</span></div>`; }).join('')}
     <div class="ln"><span>${t('subtotal')}</span><span>${money(s)}</span></div>
     <div class="ln"><span>${t('shipping')}</span><span>${sc ? money(sc) : t('free')}</span></div>
     <div class="ln t"><span>${t('total')}</span><span>${money(s + sc)}</span></div>
+    <button class="btn solid full" type="button" id="coBuy" data-hover ${off ? 'disabled' : ''}><span>${paying ? t('paying') : t('buy') + ' · ' + money(s + sc)}</span></button>
+    <p class="err" id="coE" aria-live="polite"></p>
+    <p class="note">${payReady === false ? t('paySoon') : t('payNote')}</p>
   </aside></div>`;
 }
-function openCheckout(){ if (!cart.length) return; lastOrder = null; renderCheckout(); const co = $('#co'); co.hidden = false; requestAnimationFrame(() => co.classList.add('on')); document.body.style.overflow = 'hidden'; co.scrollTop = 0; setTimeout(() => $('#cE')?.focus(), 300); }
+function showCheckout(){ const co = $('#co'); co.hidden = false; requestAnimationFrame(() => co.classList.add('on')); document.body.style.overflow = 'hidden'; co.scrollTop = 0; }
+function openCheckout(){ if (!cart.length) return; lastOrder = null; renderCheckout(); showCheckout(); setTimeout(() => $('#coBuy')?.focus(), 300); }
 function closeCheckout(){ $('#co').classList.remove('on'); document.body.style.overflow = ''; setTimeout(() => { if (!$('#co').classList.contains('on')) $('#co').hidden = true; }, 500); }
+/* Buy: the server prices the bag and opens Stripe's payment page for it */
+async function buy(){
+  if (paying || !cart.length) return;
+  paying = true; renderCheckout();
+  let msg = t('payFail');
+  try {
+    const r = await payPost({action:'start', lang, express:ship === 'exp', items:cart.map(i => ({product:i.id, colorway:i.color || '', size:i.size, quantity:i.qty}))});
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && /^https:\/\//.test(data.url || '')){ location.href = data.url; return; }
+    if (['insufficient_stock', 'unavailable_item', 'unknown_item'].includes(data.message)) msg = t('noStock');
+    if (data.message === 'payments_not_configured'){ payReady = false; msg = t('paySoon'); }
+  } catch (e) {}
+  paying = false; renderCheckout(); $('#coE').textContent = msg;
+}
+/* back from Stripe: ?paid=<session> records the sale and thanks the shopper; ?bag=open reopens the bag */
+async function backFromStripe(){
+  const q = new URLSearchParams(location.search), sid = q.get('paid') || '';
+  if (!sid && !q.has('bag')) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (!sid){ if (cart.length) openCart(); return; }
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) return;
+  lastOrder = {wait:true}; renderCheckout(lastOrder); showCheckout();
+  let state = {fail:true};
+  for (let i = 0; i < 3 && state.fail; i++){
+    if (i) await new Promise(res => setTimeout(res, 2000));
+    try {
+      const r = await payPost({action:'confirm', session:sid}), data = await r.json();
+      if (r.ok && data.status === 'paid') state = {name:data.order?.name, email:data.order?.email || '', num:data.order?.reference || ''};
+      else if (r.ok && data.status === 'pending') state = {pending:true};
+    } catch (e) {}
+  }
+  if (!state.fail){ cart = []; store.set('cart', cart); renderCart(); }
+  lastOrder = state; renderCheckout(lastOrder);
+}
+addEventListener('pageshow', e => { if (e.persisted && paying){ paying = false; if ($('#co').classList.contains('on') && !lastOrder) renderCheckout(); } });
 $('#toCheck').addEventListener('click', () => { closeAll(); openCheckout(); });
 $('#coX').addEventListener('click', closeCheckout);
 $('#coLogo').addEventListener('click', closeCheckout);
 $('#co').addEventListener('change', e => { if (e.target.name === 'sh'){ ship = e.target.value; renderCheckout(); } });
-$('#co').addEventListener('click', e => { if (e.target.closest('#okBack')){ closeCheckout(); go('top'); } });
-$('#co').addEventListener('submit', e => {
-  e.preventDefault();
-  const ids = ['cE','cN','cA','cC','cZ'], bad = ids.filter(id => !$('#'+id).value.trim() || (id === 'cE' && !/^\S+@\S+\.\S+$/.test($('#'+id).value)));
-  ids.forEach(id => $('#'+id).style.borderColor = bad.includes(id) ? '#9e2a1c' : '');
-  if (bad.length){ $('#coE').textContent = t('req'); $('#'+bad[0]).focus(); return; }
-  if (CHECKOUT_URL){ window.open(CHECKOUT_URL, '_blank'); return; }
-  lastOrder = {name:$('#cN').value.trim(), email:$('#cE').value.trim(), num:'87-' + Math.floor(1000 + Math.random()*9000)};
-  cart = []; store.set('cart', cart); renderCart(); renderCheckout(lastOrder); $('#co').scrollTop = 0;
-});
+$('#co').addEventListener('click', e => { if (e.target.closest('#okBack')){ closeCheckout(); go('top'); } if (e.target.closest('#coBuy')) buy(); });
 
 /* ---------- fragrance ---------- */
 function renderFrag(){
@@ -1529,6 +1568,8 @@ loadDb().then(fromDatabase => {
   applyLang();
   route();
   dispatchEvent(new Event('87:catalog'));
+  checkPay();
+  backFromStripe();
   if (document.fonts) document.fonts.ready.then(placePills);
 });
 }

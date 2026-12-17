@@ -15,10 +15,10 @@ describe("87 Street seed", () => {
   it("serves every product, its extras and the rail to visitors", async () => {
     const store = await rpc<Store87>(anon, "storefront_87");
     expect(store.catalog.settings.name).toBe("87 Street");
-    expect(store.catalog.products).toHaveLength(23);
-    expect(Object.keys(store.extras)).toHaveLength(23);
-    expect(store.catalog.settings.rail.placements).toHaveLength(12);
-    expect(store.catalog.settings.rail.placements[0]).toEqual({ productId: "rg1", colorwayId: "sky" });
+    expect(store.catalog.products).toHaveLength(15);
+    expect(Object.keys(store.extras)).toHaveLength(15);
+    expect(store.catalog.settings.rail.placements).toHaveLength(11);
+    expect(store.catalog.settings.rail.placements[0]).toEqual({ productId: "me1", colorwayId: "black" });
     const sweat = store.catalog.products.find((p) => p.id === "as1")!;
     expect(sweat.price).toBe(9800);
     expect(sweat.colorways.map((c) => c.id)).toEqual(["tan", "black", "olive"]);
@@ -32,7 +32,7 @@ describe("87 Street seed", () => {
   it("is skipped when the store already has products", async () => {
     const { readFileSync } = await import("node:fs");
     await owner(readFileSync("supabase/seed-87.sql", "utf8"));
-    expect((await owner<{ n: string }>("select count(*) as n from public.products"))[0]!.n).toBe("23");
+    expect((await owner<{ n: string }>("select count(*) as n from public.products"))[0]!.n).toBe("15");
   });
 });
 
@@ -49,25 +49,26 @@ describe("product extras", () => {
   });
 
   it("are hidden with their product when it is unpublished", async () => {
-    await owner("update public.products set status = 'draft' where id = 'as4'");
+    await owner("update public.products set status = 'draft' where id = 'as5'");
     const store = await rpc<Store87>(anon, "storefront_87");
-    expect(store.extras.as4).toBeUndefined();
-    expect(store.catalog.products.some((p) => p.id === "as4")).toBe(false);
-    await owner("update public.products set status = 'active' where id = 'as4'");
+    expect(store.extras.as5).toBeUndefined();
+    expect(store.catalog.products.some((p) => p.id === "as5")).toBe(false);
+    await owner("update public.products set status = 'active' where id = 'as5'");
   });
 });
 
 describe("publishing", () => {
   it("accepts a shop photo, a rail photo, or a drawn fragrance bottle", async () => {
     const admin = await createUser("pub87@example.com", true);
-    await as(admin, "select public.assert_publishable('as3')"); // shop photo only
-    await as(admin, "select public.assert_publishable('rg1')"); // rail photos
-    await as(admin, "select public.assert_publishable('f1')"); // no photo, drawn bottle
+    await as(admin, "select public.assert_publishable('as5')"); // shop photo only
+    await as(admin, "select public.assert_publishable('me1')"); // rail photos
+    await owner("delete from public.colorway_media where product_id = 'f6'");
+    await as(admin, "select public.assert_publishable('f6')"); // no photo, drawn bottle
   });
 
   it("still refuses a piece of clothing with no photo at all", async () => {
     const admin = await createUser("pub87b@example.com", true);
-    await owner("delete from public.colorway_media where product_id = 'as4'");
-    await expect(as(admin, "select public.assert_publishable('as4')")).rejects.toThrow(/not_publishable/);
+    await owner("delete from public.colorway_media where product_id = 'as8'");
+    await expect(as(admin, "select public.assert_publishable('as8')")).rejects.toThrow(/not_publishable/);
   });
 });
