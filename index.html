@@ -737,21 +737,12 @@ const PRODUCTS = [
    photos:{denim:'/media/87/jean-pearl-blue.webp', black:'/media/87/jean-pearl-black.webp'},
    rails:[{key:'as-pearl-black', ratio:.4707, sideRatio:.1757, back:true, colour:'black', hex:'#1d1d20'}, {key:'as-pearl-blue', ratio:.4764, sideRatio:.21, back:true, colour:'denim', hex:'#a9bcd6'}],
    d:{en:'Straight leg denim with rope piped panels down the front and pearl flowers under the pockets.', es:'Jean de pierna recta con paneles ribeteados con cordón al frente y flores de perlas bajo los bolsillos.'}},
-  {id:'as3', brand:'Almost Someday', name:'Script Logo Tee', type:'tee', price:58, colors:['cream'], sizes:['S','M','L','XL'], tags:['best'], plate:true,
-   photos:{cream:'/media/87/tee-script.webp'},
-   d:{en:'Heavy cream tee with raw edge seams and the puff print Almost Someday script on the chest.', es:'Camiseta gruesa color crema con costuras sin rematar y el logo Almost Someday en relieve en el pecho.'}},
-  {id:'as4', brand:'Almost Someday', name:'Houndstooth AL Cap', type:'cap', price:48, colors:['houndstooth'], sizes:['One size'], tags:['limited'],
-   photos:{houndstooth:'/media/87/cap-hound.webp'},
-   d:{en:'Houndstooth crown, suede brim and a raised AL monogram stitched in cream.', es:'Corona de pata de gallo, visera de gamuza y monograma AL en relieve bordado en crema.'}},
   {id:'as5', brand:'Almost Someday', name:'Passport Stamp Short', type:'shorts', price:110, colors:['cream'], sizes:['28','30','32','34','36'], tags:['new'],
    photos:{cream:'/media/87/shorts-stamp.webp'},
    d:{en:'Cream denim shorts covered in printed travel stamps, palm trees and postmarks. A long relaxed fit.', es:'Shorts de mezclilla crema cubiertos de sellos de viaje, palmeras y matasellos impresos. Corte largo y relajado.'}},
   {id:'as6', brand:'Almost Someday', name:'Angel Studded Jean', type:'pants', price:168, colors:['brown'], sizes:['28','30','32','34','36'], tags:['new','limited'],
    photos:{brown:'/media/87/jean-angel.webp'}, rail:{key:'as-angel-jean', ratio:.4793, sideRatio:.1486, back:true, colour:'brown', hex:'#5a3a2a'},
    d:{en:'Washed brown denim with studded Almost Someday lettering and angel patches running down both legs.', es:'Mezclilla marrón lavada con letras Almost Someday con tachas y parches de ángel a lo largo de ambas piernas.'}},
-  {id:'as7', brand:'Almost Someday', name:'Cupid Cap', type:'cap', price:45, colors:['white'], sizes:['One size'], tags:['best'],
-   photos:{white:'/media/87/cap-cupid.webp'},
-   d:{en:'White crown, bright blue brim and Almost Someday embroidered over a cupid.', es:'Corona blanca, visera azul brillante y Almost Someday bordado sobre un cupido.'}},
   {id:'as8', brand:'Almost Someday', name:'Flower Stud Carpenter Jean', type:'pants', price:138, colors:['khaki'], sizes:['28','30','32','34','36'], tags:['limited'],
    photos:{khaki:'/media/87/jean-carpenter.webp'},
    d:{en:'Washed khaki carpenter jean with double knee panels and metal flower studs.', es:'Jean carpintero caqui lavado con doble panel en las rodillas y tachas de flores metálicas.'}},
@@ -765,26 +756,11 @@ const PRODUCTS = [
    1. Make three cut-out photos on the hanger (front, back, side), then fit them to the rail's
       645 x 1000 canvas, hook at the top: public/media/87/rail/<key>-front.webp, -back.webp, -side.webp.
    2. Give the product a rail entry: rail:{key, back:true, colour, hex}.
-   3. The rail order follows this list: RAG pieces first, then the rest. */
-/* RAG pieces. Prices are the RAG naira prices converted to US dollars (placeholders).
+   3. The rail order follows this list: RAG pieces first, then the rest (tops before bottoms).
    rail: the image set for the clothes rail. ratio = front width / height, sideRatio = side width / height. */
-const RAG = [
-  {id:'rg1', brand:'RAG', name:'Jharokha Paisley Hoodie', type:'hoodie', price:247, colors:['sky'], sizes:['S','M','L','XL'], tags:['new'],
-   photos:{sky:'/media/87/rag-hoodie-front.webp'}, rail:{key:'rag-hoodie', ratio:.7821, sideRatio:.3457, back:true, colour:'sky', hex:'#A9C4E8'},
-   d:{en:'All-over paisley fleece hoodie with appliqué patchwork panels and an arched architectural print on the back. Brushed fleece inside, raw-edge patches outside.', es:'Hoodie de felpa con estampado paisley completo, paneles de parches aplicados y un estampado arquitectónico en arco en la espalda. Felpa cepillada por dentro.'}},
-  {id:'rg2', brand:'RAG', name:'Faith Stayed Tank Top', type:'tee', price:98, colors:['black'], sizes:['S','M','L','XL'], tags:['new'],
-   photos:{black:'/media/87/rag-tank-front.webp'}, rail:{key:'rag-tank', ratio:.6107, sideRatio:.3129, back:true, colour:'black', hex:'#141414'},
-   d:{en:'Washed-black sleeveless tee with a hand-brushed FAITH print on the front and a gothic triple cross on the back. Boxy fit, heavyweight cotton.', es:'Camiseta sin mangas negro lavado con el estampado FAITH pintado a mano al frente y una triple cruz gótica en la espalda. Corte boxy, algodón grueso.'}},
-  {id:'rg3', brand:'RAG', name:'Tapestry Jungle Biker Jacket', type:'jacket', price:293, colors:['forest'], sizes:['S','M','L','XL'], tags:['new','limited'],
-   photos:{forest:'/media/87/rag-jacket-front.webp'}, rail:{key:'rag-jacket', ratio:.7564, sideRatio:.3329, back:true, colour:'forest', hex:'#1F5B3A'},
-   d:{en:'Biker jacket cut from a heavy woven tapestry in green, rust and black, with an asymmetric zip, a sun motif at the chest and a raw frayed hem.', es:'Chaqueta biker cortada de un tapiz tejido grueso en verde, óxido y negro, con cierre asimétrico, un sol en el pecho y el borde deshilachado.'}},
-  {id:'rg4', brand:'RAG', name:'Spirit of the Forest Tee', type:'tee', price:117, colors:['red'], sizes:['S','M','L','XL'], tags:['new'],
-   photos:{red:'/media/87/rag-tee-front.webp'}, rail:{key:'rag-tee', ratio:.8093, sideRatio:.3557, back:true, colour:'red', hex:'#B0141B'},
-   d:{en:'Oversized red tee with a small chest logo and a full-back illustrated elephant print. Heavyweight jersey, dropped shoulder.', es:'Camiseta roja oversize con un logo pequeño en el pecho y un elefante ilustrado en toda la espalda. Jersey grueso, hombro caído.'}},
-  {id:'rg5', brand:'RAG', name:'Studded Suede Harrington', type:'jacket', price:273, colors:['crimson'], sizes:['S','M','L','XL'], tags:['limited'],
-   photos:{crimson:'/media/87/rag-harrington-front.webp'}, rail:{key:'rag-harrington', ratio:.7721, sideRatio:.3386, back:false, colour:'crimson', hex:'#A3121B'},
-   d:{en:'Crimson suede-feel Harrington scattered with hand-set metal studs, with a two-way silver zip and elasticated cuffs and hem.', es:'Harrington carmesí con tacto de gamuza y tachas metálicas puestas a mano, cierre plateado doble y puños y borde elásticos.'}}
-];
+/* RAG pieces: none in the store now (the RAG hoodie, tank, biker jacket, tee and Harrington
+   were taken out on 2026-12-17). Kept as a list so the rail and the seed still read it. */
+const RAG = [];
 PRODUCTS.push(...RAG);
 
 /* more pieces from the hanger photos (names and prices are placeholders) */
@@ -822,18 +798,6 @@ const FRAGRANCES = [
    views:{front:'/media/87/aventus-front.webp', side:'/media/87/aventus-side.webp', top:'/media/87/aventus-top.webp', bottom:'/media/87/aventus-bottom.webp'}, ratio:'640/920',
    notes:{top:{en:'Pineapple, bergamot, black currant, apple',es:'Piña, bergamota, grosella negra, manzana'}, heart:{en:'Birch, patchouli, jasmine, rose',es:'Abedul, pachulí, jazmín, rosa'}, base:{en:'Musk, oakmoss, ambergris, vanilla',es:'Almizcle, musgo de roble, ámbar gris, vainilla'}},
    d:{en:'Smoky pineapple and birch. The classic for men who like to be noticed.', es:'Piña ahumada y abedul. El clásico para hombres que quieren que los noten.'}},
-  {id:'f1', name:'Noir 87', g:'men', kind:'Eau de Parfum', ml:100, price:95, tint:'#3a3632', glass:'dark',
-   notes:{top:{en:'Bergamot, black pepper',es:'Bergamota, pimienta negra'}, heart:{en:'Leather, cedar',es:'Cuero, cedro'}, base:{en:'Amber, vetiver',es:'Ámbar, vetiver'}},
-   d:{en:'Dark and dry. Built for late nights in the city.', es:'Oscura y seca. Hecha para noches largas en la ciudad.'}},
-  {id:'f2', name:'Midnight Bayside', g:'men', kind:'Eau de Toilette', ml:100, price:85, tint:'#8d969c', glass:'clear',
-   notes:{top:{en:'Sea salt, grapefruit',es:'Sal marina, toronja'}, heart:{en:'Lavender, sage',es:'Lavanda, salvia'}, base:{en:'Driftwood, musk',es:'Madera de mar, almizcle'}},
-   d:{en:'Fresh like the bay after dark. Easy to wear every day.', es:'Fresca como la bahía de noche. Fácil de usar todos los días.'}},
-  {id:'f3', name:'Blanc 87', g:'women', kind:'Eau de Parfum', ml:90, price:95, tint:'#e9dccb', glass:'clear',
-   notes:{top:{en:'Pear, pink pepper',es:'Pera, pimienta rosa'}, heart:{en:'Jasmine, white rose',es:'Jazmín, rosa blanca'}, base:{en:'Vanilla, sandalwood',es:'Vainilla, sándalo'}},
-   d:{en:'Soft and bright with a warm finish that stays on the skin.', es:'Suave y luminosa, con un final cálido que se queda en la piel.'}},
-  {id:'f4', name:'Biscayne Bloom', g:'women', kind:'Eau de Parfum', ml:50, price:72, tint:'#d9c1bd', glass:'clear',
-   notes:{top:{en:'Mandarin, neroli',es:'Mandarina, neroli'}, heart:{en:'Orange blossom, peony',es:'Azahar, peonía'}, base:{en:'Musk, tonka',es:'Almizcle, tonka'}},
-   d:{en:'Miami in spring. Citrus up top, flowers all day.', es:'Miami en primavera. Cítricos al inicio, flores todo el día.'}}
 ];
 
 /* ---------- words, English and Spanish ---------- */
