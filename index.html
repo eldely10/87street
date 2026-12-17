@@ -796,7 +796,10 @@ PRODUCTS.push(
    d:{en:'Black fleece sweatpant with a teal script running down each leg and white piping on the seams.', es:'Pantalón de felpa negro con letras cursivas turquesa en cada pierna y ribete blanco en las costuras.'}},
   {id:'as12', brand:'Almost Someday', name:'Washed Carpenter Short', type:'shorts', price:98, colors:['grey'], sizes:['28','30','32','34','36'], tags:['new'],
    photos:{grey:'/media/87/as-carpenter-short-front.webp'}, rail:{key:'as-carpenter-short', ratio:.89, sideRatio:.2757, back:true, colour:'grey', hex:'#6f7466'},
-   d:{en:'Washed grey-green denim carpenter short with double front panels and metal flower studs.', es:'Short carpintero de mezclilla gris verdoso lavado con doble panel al frente y tachas de flores metálicas.'}}
+   d:{en:'Washed grey-green denim carpenter short with double front panels and metal flower studs.', es:'Short carpintero de mezclilla gris verdoso lavado con doble panel al frente y tachas de flores metálicas.'}},
+  {id:'mm1', brand:'', name:'Mixed Motion Jean', type:'pants', price:158, colors:['black'], sizes:['28','30','32','34','36'], tags:['new'],
+   photos:{black:'/media/87/mm-jean-front.webp'}, rail:{key:'mm-jean', ratio:.4995, sideRatio:.1448, back:true, colour:'black', hex:'#1d1d20'},
+   d:{en:'Washed black wide leg jean covered in white hand drawn prints: angels, the Mixed Motion stencil and “If you’ve seen it all, close your eyes.” Ripped at one knee.', es:'Jean negro lavado de pierna ancha cubierto de estampados blancos dibujados a mano: ángeles, el estarcido Mixed Motion y “If you’ve seen it all, close your eyes.” Roto en una rodilla.'}}
 );
 
 
@@ -1111,7 +1114,7 @@ function card(p){
       <button class="heart" type="button" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Save ${esc(p.name)}" data-hover>${heartSvg}</button>
       <div class="qa"><span class="lb">${t('quick')}</span>${sizes}</div>
     </div>
-    <div class="info"><div><h3><a href="#shop" data-open="${p.id}" style="text-decoration:none">${esc(p.name)}</a></h3><div class="cat">${esc(p.brand)} · ${t(p.type)}</div></div><div class="pr">${money(p.price)}</div></div>
+    <div class="info"><div><h3><a href="#shop" data-open="${p.id}" style="text-decoration:none">${esc(p.name)}</a></h3><div class="cat">${p.brand ? esc(p.brand) + ' · ' : ''}${t(p.type)}</div></div><div class="pr">${money(p.price)}</div></div>
   </article>`;
 }
 function hookCards(root){
@@ -1243,7 +1246,7 @@ $('#ov').addEventListener('click', closeAll);
 let openId = null, pick = {}, pmRot = null, lastFocus = null;
 function fillModal(){
   const p = find(openId);
-  $('#pmCat').textContent = p.brand + ' · ' + t(p.type) + (p.tags.includes('limited') ? ' · ' + t('tLimB') : '');
+  $('#pmCat').textContent = (p.brand ? p.brand + ' · ' : '') + t(p.type) + (p.tags.includes('limited') ? ' · ' + t('tLimB') : '');
   $('#pmT').textContent = p.name; $('#pmP').textContent = money(p.price); $('#pmD').textContent = p.d[lang];
   $('#pmC').innerHTML = p.colors.map(c => `<button class="cl" type="button" data-pc="${c}" aria-pressed="${pick.color===c}" aria-label="${t(c)}" title="${t(c)}" data-hover><span style="background:${COLORS[c]}"></span></button>`).join('');
   $('#pmS').innerHTML = p.sizes.map(s => { const out = left(p.id, s, pick.color) <= 0; return `<button class="sz${out ? ' out' : ''}" type="button" data-ps="${esc(s)}" aria-pressed="${pick.size===s}"${out ? ` disabled title="${t('soldOut')}"` : ''} data-hover>${esc(s)}</button>`; }).join('');

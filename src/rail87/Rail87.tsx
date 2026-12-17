@@ -121,7 +121,7 @@ function Detail({ store, lang, piece, context }: { store: Store87; lang: Lang; p
           </h3>
           <p className="tabular shrink-0 text-lg font-light">{store.money(product.price)}</p>
         </div>
-        <p className="label text-muted-foreground">{product.brand} · {store.t(rail.colour)}</p>
+        <p className="label text-muted-foreground">{product.brand ? `${product.brand} · ` : ""}{store.t(rail.colour)}</p>
       </div>
       <p className="text-[14px] leading-relaxed text-muted-foreground max-md:order-last">{product.d[lang]}</p>
       {context.hasBack && (
@@ -248,7 +248,7 @@ export function Rail87({ store }: { store: Store87 }) {
             <p className="text-[17px] font-medium leading-snug">
               {piece.product.name} <span className="font-light text-muted-foreground">— {store.t(piece.rail.colour)}</span>
             </p>
-            <p className="text-[13px] leading-relaxed text-muted-foreground">{piece.product.brand} · {store.t(piece.product.type)}</p>
+            <p className="text-[13px] leading-relaxed text-muted-foreground">{piece.product.brand ? `${piece.product.brand} · ` : ""}{store.t(piece.product.type)}</p>
             <div className="mt-2 flex items-center gap-6">
               <button type="button" onClick={context.open} className="label link-draw py-1">{w.takeDown}</button>
               <button type="button" onClick={() => { store.openProduct(piece.product.id); store.setModalColor(piece.rail.colour); }} className="label py-1 text-muted-foreground hover:text-foreground">{w.details}</button>
