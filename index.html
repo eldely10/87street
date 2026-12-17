@@ -203,6 +203,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .card:hover{border-color:var(--line2)}
 .card .vw{position:relative;overflow:hidden;aspect-ratio:1/1.05;display:grid;place-items:center;perspective:900px;cursor:grab;background:radial-gradient(70% 60% at 50% 45%,rgba(255,252,246,.85),transparent 75%)}
 .card .vw .m3d{width:76%}
+.card .vw .btspin{height:auto;width:56%}
 .card.live .spin{animation:none}
 @keyframes idle{from{transform:rotateY(-28deg) rotateX(6deg)}to{transform:rotateY(28deg) rotateX(-4deg)}}
 .tag{position:absolute;top:14px;left:14px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--ink);color:var(--bg)}
@@ -1121,8 +1122,21 @@ function card(p){
     <div class="info"><div><h3><a href="#shop" data-open="${p.id}" style="text-decoration:none">${esc(p.name)}</a></h3><div class="cat">${p.brand ? esc(p.brand) + ' · ' : ''}${t(p.type)}</div></div><div class="pr">${money(p.price)}</div></div>
   </article>`;
 }
+/* The hanger photos of one colour (front, side and, when there is one, back), or null. */
+function realViews(p, color){
+  const r = (p.rails || (p.rail ? [p.rail] : [])).find(x => x.colour === color);
+  if (!r) return null;
+  if ('front' in r){ if (!r.front || !r.side) return null; return {front:r.front, side:r.side, ...(r.backSrc ? {back:r.backSrc} : {})}; }
+  const at = v => `/media/87/rail/${r.key}-${v}.webp`;
+  return {front:at('front'), side:at('side'), ...(r.back ? {back:at('back')} : {})};
+}
+/* Every card turns when dragged: between its real hanger photos when it has them, else as a 3D photo. */
 function hookCards(root){
-  root.querySelectorAll('.card .vw').forEach(v => { if (!v.querySelector('img')) v._r = rotor(v, {ry:-20}); });
+  root.querySelectorAll('.card .vw').forEach(v => {
+    const p = find(v.dataset.open), views = p && realViews(p, p.colors[0]);
+    if (views){ v.querySelector('.m3d')?.remove(); v._r = turnable(v, views, '645/1000'); }
+    else v._r = rotor(v, v.querySelector('img') ? {ry:0, rx:0} : {ry:-20});
+  });
   watch(root);
 }
 function renderDrops(){
@@ -1137,6 +1151,10 @@ function fillSelects(){
   $('#fSize').innerHTML = `<option value="">${t('allSize')}</option>` + sizes.map(s => `<option>${esc(s)}</option>`).join('');
   $('#fSort').innerHTML = [['feat','sFeat'],['low','sLow'],['high','sHigh'],['new','sNew']].map(([v,k]) => `<option value="${v}">${t(k)}</option>`).join('');
   $('#fCat').value = F.cat; $('#fSize').value = F.size; $('#fSort').value = F.sort;
+  /* the price slider reaches the most expensive piece, so nothing is hidden until it is moved */
+  const pr = $('#fPrice'), top = Math.max(180, Math.ceil(Math.max(0, ...PRODUCTS.map(p => p.price)) / 10) * 10);
+  if (+pr.max !== top){ if (F.max >= +pr.max) F.max = top; pr.max = top; }
+  pr.value = F.max; $('#fPriceV').textContent = money(F.max);
   const chips = Object.keys(COLORS).map(c => `<button class="chip" type="button" data-c="${c}" aria-pressed="${F.colors.has(c)}" data-hover><i class="sw" style="background:${COLORS[c]}"></i>${t(c)}</button>`).join('');
   $$('#colorChips .chip').forEach(c => c.remove());
   $('#colorChips .lb').insertAdjacentHTML('afterend', chips);
@@ -1174,7 +1192,7 @@ document.addEventListener('click', e => {
   const w = e.target.closest('[data-wish]'); if (w){ e.stopPropagation(); toggleWish(w.dataset.wish, w); return; }
   const qa = e.target.closest('[data-qa]'); if (qa){ const p = find(qa.dataset.qa); addToCart(p.id, qa.dataset.s, p.colors[0], 1, qa); return; }
   const c = e.target.closest('#colorChips .chip'); if (c){ const k = c.dataset.c; F.colors.has(k) ? F.colors.delete(k) : F.colors.add(k); c.setAttribute('aria-pressed', F.colors.has(k)); renderGrid(); return; }
-  if (e.target.closest('#reset')){ Object.assign(F, {q:'',cat:'',size:'',sort:'feat',max:180}); F.colors.clear(); $('#q').value=''; $('#fPrice').value=180; $('#fPriceV').textContent='$180'; fillSelects(); renderGrid(); return; }
+  if (e.target.closest('#reset')){ Object.assign(F, {q:'',cat:'',size:'',sort:'feat',max:+$('#fPrice').max}); F.colors.clear(); $('#q').value=''; fillSelects(); renderGrid(); return; }
   const o = e.target.closest('[data-open]');
   if (o){ const v = o.closest('.vw'); if (v && v._r && v._moved) return; if (o.tagName === 'A') e.preventDefault(); openProduct(o.dataset.open); return; }
   const fa = e.target.closest('[data-fadd]'); if (fa){ addToCart(fa.dataset.fadd, FRAGRANCES.find(f=>f.id===fa.dataset.fadd).ml+'ml', '', 1, fa); }
