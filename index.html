@@ -255,7 +255,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .ctabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--e1)}
 .ctabs button[aria-selected=true]{color:var(--ink)}
 .ctabs button[aria-selected=true]::after{transform:scaleX(1)}
-@media (max-width:560px){.ctabs{flex-wrap:nowrap;overflow-x:auto;gap:22px;scrollbar-width:none}.ctabs::-webkit-scrollbar{display:none}.ctabs button{flex:none;font-size:16px}}
+@media (max-width:560px){.ctabs{flex-wrap:nowrap;overflow-x:auto;gap:clamp(10px,3.4vw,22px);scrollbar-width:none}.ctabs::-webkit-scrollbar{display:none}.ctabs button{flex:none;font-size:16px}}
 .chip{height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:none;font-size:14px;font-weight:500;color:var(--ink2);transition:all .35s var(--e1);display:inline-flex;align-items:center;gap:8px}
 .chip:hover{color:var(--ink);border-color:var(--ink3)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -275,11 +275,11 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <span class="count" id="count"></span>
     </div>
     <div class="ctabs" id="catTabs" role="tablist" aria-label="Shop by type">
-      <button type="button" role="tab" data-cat="" data-i18n="all" data-hover>All</button>
       <button type="button" role="tab" data-cat="tee" data-i18n="cShirts" data-hover>Shirts</button>
       <button type="button" role="tab" data-cat="pants" data-i18n="cPants" data-hover>Pants</button>
       <button type="button" role="tab" data-cat="shorts" data-i18n="cShorts" data-hover>Shorts</button>
       <button type="button" role="tab" data-cat="set" data-i18n="cSets" data-hover>Sets</button>
+      <button type="button" role="tab" data-cat="" data-i18n="all" data-hover>All</button>
     </div>
     <div class="bar">
       <label class="field s"><span class="sr" data-i18n="search">Search</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" data-i18n-ph="searchPh" placeholder="Search jeans, sweatpants, caps"></label>
@@ -1010,7 +1010,8 @@ function rotor(el, opts={}){
 /* ---------- state ---------- */
 let cart = store.get('cart', []).filter(i => PRODUCTS.some(p => p.id === i.id) || FRAGRANCES.some(f => f.id === i.id));
 let wish = store.get('wish', []);
-const F = { q:'', cat:'', size:'', sort:'feat', colors:new Set(), max:180 };
+/* Shop all opens on Shirts; the search button and Clear filters show everything. */
+const F = { q:'', cat:'tee', size:'', sort:'feat', colors:new Set(), max:180 };
 let dropKey = 'new', fragKey = 'all';
 const find = id => PRODUCTS.find(p => p.id === id) || FRAGRANCES.find(f => f.id === id);
 
@@ -1087,7 +1088,7 @@ rotor($('#heroA'), {ry:0});
 function setNavH(){ document.documentElement.style.setProperty('--navh', $('.nav').offsetHeight + 'px'); }
 $('#promoX').addEventListener('click', () => { $('.nav').classList.add('nopromo'); setNavH(); });
 addEventListener('resize', setNavH); setNavH();
-$('#searchBtn').addEventListener('click', () => { go('shop'); setTimeout(() => $('#q').focus({preventScroll:true}), 500); });
+$('#searchBtn').addEventListener('click', () => { if (F.cat){ F.cat = ''; fillSelects(); renderGrid(); } go('shop'); setTimeout(() => $('#q').focus({preventScroll:true}), 500); });
 
 /* nav + scroll */
 const nav = $('.nav');
