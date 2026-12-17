@@ -165,8 +165,10 @@ export function Rail87({ store }: { store: Store87 }) {
   const maxHeight = useRailHeight();
   const [coarse] = React.useState(() => window.matchMedia("(hover: none)").matches);
   const version = useCatalogVersion();
-  const [cat, setCat] = React.useState("");
+  // The rail opens on Shirts (or on All when no shirt hangs on it) until a tab is picked.
+  const [picked, setCat] = React.useState<string | null>(null);
   const allPieces = React.useMemo(() => railPieces(store), [store, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cat = picked ?? (allPieces.some((p) => p.product.type === "tee") ? "tee" : "");
   const pieces = React.useMemo(() => (cat ? allPieces.filter((p) => p.product.type === cat) : allPieces), [allPieces, cat]);
   const byId = React.useMemo(() => new Map(pieces.map((p) => [p.id, p])), [pieces]);
   const garments = React.useMemo<RailGarment[]>(() => pieces.map(({ id, product, rail }) => ({
