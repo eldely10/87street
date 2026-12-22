@@ -392,6 +392,9 @@ deno_version = 2
 [functions.place-order]
 verify_jwt = false
 
+[functions.clover-checkout]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327
