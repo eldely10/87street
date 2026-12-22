@@ -41,12 +41,31 @@ admin go to the project's `media` storage bucket.
    from Supabase's **Project Settings → API keys**, then rebuild. Both are
    public values. Never put the secret or service_role key in the site.
 
+## Card payments (Clover)
+
+Buy at checkout opens a Clover Hosted Checkout page through the
+`clover-checkout` Edge Function. Clover's signed payment notice (webhook) is
+what records the sale: it then shows in Orders as paid, with the shipping
+address, and the stock goes down. Buy stays off until all three secrets are set.
+
+1. Apply `supabase/migrations/20261222220000_clover_checkout.sql`, then
+   `npx supabase functions deploy clover-checkout --no-verify-jwt`.
+2. In the Clover dashboard, **Settings → View all settings → Ecommerce →
+   Ecommerce API Tokens**: create a token of type **Hosted Checkout**.
+3. In **Ecommerce → Hosted Checkout**: set the webhook URL to
+   `https://<project>.supabase.co/functions/v1/clover-checkout`, click
+   Generate for the signing secret, and save. Leave the redirect URLs empty:
+   any set there replace the shop's own, and the thank-you page stops working.
+4. In Supabase, **Edge Functions → Secrets**, add `CLOVER_MERCHANT_ID`,
+   `CLOVER_PRIVATE_TOKEN` and `CLOVER_WEBHOOK_SECRET`.
+5. Buy something small, check it appears in Orders, and refund it in Clover.
+
+If a payment shows in Clover but not in Orders, the notice did not arrive:
+check the webhook URL and secret. The bag and address are still in the
+`clover_checkouts` table. A wrong token or merchant ID shows in the function's
+logs. `CLOVER_SANDBOX=true` uses Clover's test system. Sales tax is not added.
+
 ## Not done yet
 
-- **Orders from checkout.** The shop's checkout still confirms orders on the
-  page only. Sending them to the admin's Orders page needs the `place-order`
-  Edge Function deployed with a Cloudflare Turnstile key (`docs/DEPLOY.md`),
-  and the checkout wired to it.
-- **Card payments**, as before.
 - The admin's Collections and Lookbook pages are hidden: the 87 Street shop
   doesn't use them.
